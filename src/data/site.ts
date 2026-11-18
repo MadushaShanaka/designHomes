@@ -1,0 +1,276 @@
+// Demo content. In the full build these come from Supabase (settings, services,
+// projects, properties tables) and are editable from the admin panel.
+
+export const img = (id: string, w = 1200) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`
+
+export const site = {
+  name: 'Design Homes',
+  fullName: 'Design Homes & Constructions',
+  tagline: 'Every piece, in its place.',
+  // TODO: confirm real contact details with the owner
+  phone: '+94 77 123 4567',
+  phoneHref: 'tel:+94771234567',
+  whatsapp: 'https://wa.me/94771234567',
+  email: 'info@designhomes.lk',
+  address: 'High Level Road, Nugegoda, Sri Lanka',
+  hours: 'Mon – Sat, 8.30am – 6.00pm',
+  facebook: 'https://www.facebook.com/designhomes.lk',
+  mapEmbed:
+    'https://www.google.com/maps?q=Nugegoda,+Sri+Lanka&output=embed',
+}
+
+export type Service = {
+  slug: string
+  no: string
+  title: string
+  short: string
+  body: string
+  points: string[]
+  image: string
+  icon: 'home' | 'gem' | 'hammer' | 'wrench' | 'clipboard' | 'ruler' | 'map'
+}
+
+export const services: Service[] = [
+  {
+    slug: 'house-sales',
+    no: '01',
+    title: 'House Sales',
+    short: 'Ready-to-move homes in sought-after Colombo suburbs.',
+    body: 'Browse completed, quality-checked homes built by our own team. Every house comes with clear title, structural warranty and a transparent price.',
+    points: ['Clear deeds & approvals', 'Bank loan assistance', 'Site visits any day'],
+    image: img('1605276374104-dee2a0ed3cd6'),
+    icon: 'home',
+  },
+  {
+    slug: 'luxury-homes',
+    no: '02',
+    title: 'Luxury House Selling',
+    short: 'Architect-designed residences with premium finishes.',
+    body: 'Signature homes with pools, double-height living spaces and imported finishes, for buyers who want something exceptional.',
+    points: ['Private viewings', 'Premium materials', 'Smart-home ready'],
+    image: img('1613490493576-7fde63acd811'),
+    icon: 'gem',
+  },
+  {
+    slug: 'new-construction',
+    no: '03',
+    title: 'Build on Your Land',
+    short: 'From empty plot to finished home, end to end.',
+    body: 'Own a plot? We handle the soil test, design, approvals, construction and handover, with one contract and one team accountable for all of it.',
+    points: ['Fixed, itemised BOQ', 'Weekly progress photos', 'Approval handling'],
+    image: img('1541888946425-d81bb19240f5'),
+    icon: 'hammer',
+  },
+  {
+    slug: 'renovation',
+    no: '04',
+    title: 'Maintenance & Renovation',
+    short: 'Repairs, extensions and makeovers across Colombo.',
+    body: 'Leaks, cracks, new kitchens, extra floors or a full makeover. Our Colombo-area crews keep homes in shape with minimal disruption.',
+    points: ['Colombo & suburbs', 'Rapid site inspection', 'Clean, tidy crews'],
+    image: img('1621905251189-08b45d6a269e'),
+    icon: 'wrench',
+  },
+  {
+    slug: 'project-management',
+    no: '05',
+    title: 'Project Management & Consultation',
+    short: 'Independent oversight that keeps budgets honest.',
+    body: 'Already have a contractor? We act as your eyes on site: cost control, quality checks, scheduling and expert advice when decisions matter.',
+    points: ['Cost & quality audits', 'Schedule tracking', 'Expert second opinion'],
+    image: img('1503387762-592deb58ef4e'),
+    icon: 'clipboard',
+  },
+  {
+    slug: 'architects',
+    no: '06',
+    title: 'In-House Architects',
+    short: 'Design and construction under one roof.',
+    body: 'Our chartered architects design homes that are beautiful, buildable and on budget, because they work side by side with the people who build them.',
+    points: ['3D walkthroughs', 'Tropical, climate-smart design', 'Approval drawings'],
+    image: img('1600607687939-ce8a6c25118c'),
+    icon: 'ruler',
+  },
+  {
+    slug: 'real-estate',
+    no: '07',
+    title: 'Real Estate & Land Sales',
+    short: 'Verified bare land and plots ready to build on.',
+    body: 'Carefully selected plots with clear titles, road access and utilities, which we can also design and build on for you.',
+    points: ['Title-checked plots', 'Build-ready land', 'Land + house packages'],
+    image: img('1500382017468-9049fed747ef'),
+    icon: 'map',
+  },
+]
+
+export type Project = {
+  slug: string
+  title: string
+  location: string
+  year: number
+  category: 'Residential' | 'Luxury' | 'Renovation' | 'Commercial'
+  area: string
+  duration: string
+  cover: string
+  gallery: string[]
+  summary: string
+  featured?: boolean
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'villa-pelawatte',
+    title: 'The Courtyard Villa',
+    location: 'Pelawatte',
+    year: 2025,
+    category: 'Luxury',
+    area: '4,800 sq.ft',
+    duration: '14 months',
+    cover: img('1600596542815-ffad4c1539a9'),
+    gallery: [img('1600596542815-ffad4c1539a9'), img('1600210492486-724fe5c67fb0'), img('1600607687644-c7171b42498f'), img('1600566752355-35792bedcfea')],
+    summary: 'A four-bedroom tropical modern villa wrapped around a central courtyard and lap pool, designed for cross-ventilation and soft daylight.',
+    featured: true,
+  },
+  {
+    slug: 'kottawa-residence',
+    title: 'Kottawa Family Residence',
+    location: 'Kottawa',
+    year: 2025,
+    category: 'Residential',
+    area: '2,600 sq.ft',
+    duration: '9 months',
+    cover: img('1600047509807-ba8f99d2cdde'),
+    gallery: [img('1600047509807-ba8f99d2cdde'), img('1513694203232-719a280e022f'), img('1556911220-bff31c812dba'), img('1595526114035-0d45ed16cfbf')],
+    summary: 'A two-storey family home built on the client’s own land: brick feature walls, open-plan living and a rooftop terrace.',
+    featured: true,
+  },
+  {
+    slug: 'battaramulla-glasshouse',
+    title: 'Battaramulla Glasshouse',
+    location: 'Battaramulla',
+    year: 2024,
+    category: 'Luxury',
+    area: '5,200 sq.ft',
+    duration: '16 months',
+    cover: img('1613977257363-707ba9348227'),
+    gallery: [img('1613977257363-707ba9348227'), img('1600573472550-8090b5e0745e'), img('1616594039964-ae9021a400a0'), img('1502005229762-cf1b2da7c5d6')],
+    summary: 'Floor-to-ceiling glazing, a floating staircase and an infinity pool overlooking the Diyawanna wetlands.',
+    featured: true,
+  },
+  {
+    slug: 'nugegoda-renovation',
+    title: 'Nugegoda Home Makeover',
+    location: 'Nugegoda',
+    year: 2024,
+    category: 'Renovation',
+    area: '1,900 sq.ft',
+    duration: '4 months',
+    cover: img('1507089947368-19c1da9775ae'),
+    gallery: [img('1507089947368-19c1da9775ae'), img('1600566753190-17f0baa2a6c3'), img('1600607687939-ce8a6c25118c')],
+    summary: 'A 1990s house transformed with a new kitchen, opened-up living areas, new roofing and full rewiring, all while the family lived on site.',
+  },
+  {
+    slug: 'piliyandala-twin',
+    title: 'Piliyandala Twin Homes',
+    location: 'Piliyandala',
+    year: 2023,
+    category: 'Residential',
+    area: '2 × 2,200 sq.ft',
+    duration: '11 months',
+    cover: img('1523217582562-09d0def993a6'),
+    gallery: [img('1523217582562-09d0def993a6'), img('1600585154340-be6161a56a0c'), img('1600210492486-724fe5c67fb0')],
+    summary: 'Two mirror-image contemporary homes on a shared plot, built and sold by Design Homes.',
+  },
+  {
+    slug: 'maharagama-pool-house',
+    title: 'Maharagama Pool House',
+    location: 'Maharagama',
+    year: 2023,
+    category: 'Luxury',
+    area: '3,900 sq.ft',
+    duration: '13 months',
+    cover: img('1580587771525-78b9dba3b914'),
+    gallery: [img('1580587771525-78b9dba3b914'), img('1600607687644-c7171b42498f'), img('1556911220-bff31c812dba')],
+    summary: 'A white-rendered modern home with a cantilevered upper floor shading a resort-style pool deck.',
+  },
+  {
+    slug: 'rajagiriya-office',
+    title: 'Rajagiriya Studio Office',
+    location: 'Rajagiriya',
+    year: 2022,
+    category: 'Commercial',
+    area: '3,100 sq.ft',
+    duration: '7 months',
+    cover: img('1497366216548-37526070297c'),
+    gallery: [img('1497366216548-37526070297c'), img('1486406146926-c627a92ad1ab')],
+    summary: 'Fit-out of a creative studio office with polished concrete, timber slats and acoustic ceilings.',
+  },
+  {
+    slug: 'homagama-bungalow',
+    title: 'Homagama Garden Bungalow',
+    location: 'Homagama',
+    year: 2022,
+    category: 'Residential',
+    area: '2,100 sq.ft',
+    duration: '8 months',
+    cover: img('1592595896551-12b371d546d5'),
+    gallery: [img('1592595896551-12b371d546d5'), img('1513694203232-719a280e022f')],
+    summary: 'Single-storey bungalow with a deep verandah and a large garden, ideal for a retired couple.',
+  },
+]
+
+export type Property = {
+  id: string
+  title: string
+  type: 'House' | 'Luxury House' | 'Land'
+  location: string
+  price: string
+  status: 'Available' | 'Reserved' | 'Sold'
+  beds?: number
+  baths?: number
+  size: string
+  image: string
+}
+
+export const properties: Property[] = [
+  { id: 'P-101', title: 'Modern 4BR with Pool', type: 'Luxury House', location: 'Thalawathugoda', price: 'LKR 98.5 Mn', status: 'Available', beds: 4, baths: 4, size: '3,800 sq.ft · 12 P', image: img('1613490493576-7fde63acd811', 900) },
+  { id: 'P-102', title: 'Two-Storey Family Home', type: 'House', location: 'Pannipitiya', price: 'LKR 42 Mn', status: 'Available', beds: 3, baths: 3, size: '2,300 sq.ft · 9 P', image: img('1600566753190-17f0baa2a6c3', 900) },
+  { id: 'P-103', title: 'Bare Land, Residential', type: 'Land', location: 'Kesbewa', price: 'LKR 1.9 Mn / perch', status: 'Available', size: '22 Perches', image: img('1500382017468-9049fed747ef', 900) },
+  { id: 'P-104', title: 'Tropical Villa', type: 'Luxury House', location: 'Battaramulla', price: 'LKR 135 Mn', status: 'Reserved', beds: 5, baths: 5, size: '5,100 sq.ft · 18 P', image: img('1512917774080-9991f1c4c750', 900) },
+  { id: 'P-105', title: 'Compact Smart Home', type: 'House', location: 'Maharagama', price: 'LKR 34.5 Mn', status: 'Available', beds: 3, baths: 2, size: '1,750 sq.ft · 7 P', image: img('1628744448840-55bdb2497bd4', 900) },
+  { id: 'P-106', title: 'Land with Paddy View', type: 'Land', location: 'Homagama', price: 'LKR 950,000 / perch', status: 'Sold', size: '40 Perches', image: img('1449844908441-8829872d2607', 900) },
+]
+
+export const testimonials = [
+  {
+    quote: 'They built our home on our own land in Kottawa and kept to the budget they promised. The weekly photo updates meant we never worried, even while living abroad.',
+    name: 'Nadeesha Perera',
+    role: 'Homeowner, Kottawa',
+  },
+  {
+    quote: 'The in-house architect understood exactly what we wanted. Design and construction talked to each other, so nothing was lost in translation.',
+    name: 'Ruwan Jayasinghe',
+    role: 'Villa owner, Pelawatte',
+  },
+  {
+    quote: 'Our renovation was finished in four months with the family still living in the house. Clean, polite and very professional crew.',
+    name: 'Dilini Fernando',
+    role: 'Renovation client, Nugegoda',
+  },
+]
+
+export const team = [
+  { name: 'Arch. Kasun Wickramasinghe', role: 'Principal Architect', image: img('1500648767791-00dcc994a43e', 500) },
+  { name: 'Eng. Tharindu Silva', role: 'Chief Engineer', image: img('1472099645785-5658abf4ff4e', 500) },
+  { name: 'Arch. Sachini Rathnayake', role: 'Interior Architect', image: img('1438761681033-6461ffad8d80', 500) },
+  { name: 'Chamara Bandara', role: 'Projects Director', image: img('1507003211169-0a1dd7228f2d', 500) },
+]
+
+export const faqs = [
+  { q: 'Can you build on land I already own?', a: 'Yes. Building on the client’s own land is one of our core services. We start with a free site visit, then prepare the design, BOQ and approvals before construction.' },
+  { q: 'How is the construction cost calculated?', a: 'After the design is agreed we give you an itemised Bill of Quantities (BOQ). Payments are tied to completed stages, so you only pay for work that is done.' },
+  { q: 'Do you help with approvals and bank loans?', a: 'We prepare approval drawings and handle submissions to the local authority, and we provide the documents banks need for housing loans.' },
+  { q: 'Which areas do you cover for renovation?', a: 'Maintenance and renovation crews cover Colombo and its suburbs, including Nugegoda, Maharagama, Kottawa, Battaramulla, Rajagiriya and Dehiwala.' },
+  { q: 'How long does a typical house take?', a: 'A standard 2,000–2,500 sq.ft two-storey home usually takes 8–11 months from groundbreaking, depending on design and finishes.' },
+]
