@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, Calendar, ChevronLeft, ChevronRight, MapPin, Maximize2, Timer, X } from 'lucide-react'
 import { img, projects, type Project } from '../data/site'
-import { Button, PageHero, useReveal } from '../components/ui'
+import { Button, PageHero, Tilt, useReveal } from '../components/ui'
 import { QuoteCta } from './Home'
 
 const cats = ['All', 'Residential', 'Luxury', 'Renovation', 'Commercial'] as const
@@ -45,10 +45,12 @@ export default function Projects() {
 function ProjectCard({ p, tall }: { p: Project; tall: boolean }) {
   return (
     <Link to={`/projects/${p.slug}`} className="reveal group block">
-      <div className="relative overflow-hidden rounded-[1.75rem]">
-        <img src={p.cover} alt={p.title} className={`w-full object-cover transition duration-700 group-hover:scale-105 ${tall ? 'aspect-[4/5]' : 'aspect-[4/3]'}`} />
-        <span className="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-paper text-ink opacity-0 transition group-hover:opacity-100"><ArrowUpRight className="h-5 w-5" /></span>
-      </div>
+      <Tilt className="rounded-[1.75rem]">
+        <div className="overflow-hidden rounded-[1.75rem] shadow-xl shadow-ink/10">
+          <img src={p.cover} alt={p.title} className={`w-full object-cover transition duration-700 group-hover:scale-105 ${tall ? 'aspect-[4/5]' : 'aspect-[4/3]'}`} />
+        </div>
+        <span className="pop-z absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-paper text-ink opacity-0 shadow-lg transition group-hover:opacity-100"><ArrowUpRight className="h-5 w-5" /></span>
+      </Tilt>
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
           <h3 className="font-display text-2xl tracking-tight md:text-3xl">{p.title}</h3>
@@ -107,9 +109,13 @@ export function ProjectDetail() {
       <section className="mx-auto max-w-7xl px-5 pb-24 md:px-8">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
           {p.gallery.map((g, i) => (
-            <button key={g + i} onClick={() => setLightbox(i)} className={`reveal group overflow-hidden rounded-[1.25rem] ${i === 0 ? 'col-span-2 row-span-2' : ''}`}>
-              <img src={g} alt={`${p.title} photo ${i + 1}`} className="h-full min-h-48 w-full object-cover transition duration-700 group-hover:scale-105" />
-            </button>
+            <div key={g + i} className={`reveal ${i === 0 ? 'col-span-2 row-span-2' : ''}`}>
+              <Tilt max={6} className="h-full rounded-[1.25rem]">
+                <button onClick={() => setLightbox(i)} className="group block h-full w-full overflow-hidden rounded-[1.25rem]">
+                  <img src={g} alt={`${p.title} photo ${i + 1}`} className="h-full min-h-48 w-full object-cover transition duration-700 group-hover:scale-105" />
+                </button>
+              </Tilt>
+            </div>
           ))}
         </div>
       </section>

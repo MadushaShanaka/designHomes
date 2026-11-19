@@ -1,70 +1,11 @@
-import { useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, BedDouble, MapPin, Plus, Quote, ShieldCheck, Star } from 'lucide-react'
 import { faqs, img, projects, properties, services, testimonials } from '../data/site'
-import { Button, SectionHead, ServiceIcon, SheetLabel, StatusPill, useReveal } from '../components/ui'
+import { Button, SectionHead, ServiceIcon, StatusPill, Tilt, useReveal } from '../components/ui'
 
-const intents = [
-  { label: 'Buy a home', to: '/properties', note: 'Ready & luxury houses' },
-  { label: 'Build on my land', to: '/quote?service=new-construction', note: 'Design + construction' },
-  { label: 'Renovate', to: '/quote?service=renovation', note: 'Colombo area' },
-  { label: 'Buy land', to: '/properties?type=Land', note: 'Title-checked plots' },
-]
-
-function Hero() {
-  return (
-    <section className="relative min-h-[100svh] overflow-hidden bg-ink text-paper">
-      <img src={img('1600596542815-ffad4c1539a9', 2000)} alt="Modern villa built by Design Homes" className="absolute inset-0 h-full w-full scale-105 object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-transparent" />
-      <div className="blueprint-grid-dark absolute inset-0 [mask-image:linear-gradient(to_right,black,transparent_70%)]" />
-
-      {/* Line drawing of a house elevation, "drawn" on load */}
-      <svg viewBox="0 0 400 260" className="pointer-events-none absolute right-[6%] top-[22%] hidden w-[30vw] max-w-md text-paper/50 xl:block" fill="none" stroke="currentColor" strokeWidth="1">
-        <g strokeDasharray="1000" className="animate-draw">
-          <path d="M20 240h360M40 240V120l120-80 120 80v120M160 40v-30M60 120h200M280 150h80v90M300 170h40v40h-40zM80 160h50v80H80zM180 150h60v50h-60zM210 150v50M180 175h60" />
-        </g>
-        <g className="animate-rise font-mono" fill="currentColor" stroke="none" style={{ animationDelay: '1.6s' }} fontSize="9">
-          <path d="M40 252h320" stroke="currentColor" strokeWidth=".6" />
-          <text x="180" y="250" textAnchor="middle">14 600</text>
-          <text x="368" y="190" transform="rotate(90 368 190)">7 200</text>
-        </g>
-      </svg>
-
-      <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-10 pt-36 md:px-8 md:pb-14">
-        <div className="max-w-3xl">
-          <div className="animate-rise"><SheetLabel no="00" light>Nugegoda · Since 2012</SheetLabel></div>
-          <h1 className="mt-6 animate-rise font-display text-[2.9rem] font-light leading-[0.98] tracking-tight [animation-delay:.1s] sm:text-6xl md:text-[5.5rem]">
-            Homes designed, built <em className="font-normal text-sand">& handed over</em>, every piece in its place.
-          </h1>
-          <p className="mt-7 max-w-xl animate-rise text-lg leading-relaxed text-paper/75 [animation-delay:.2s]">
-            One team of architects, engineers and builders for your new home, your renovation or your next piece of land.
-          </p>
-          <div className="mt-9 flex animate-rise flex-wrap gap-3 [animation-delay:.3s]">
-            <Button to="/quote">Request a free quote</Button>
-            <Button to="/projects" variant="light">See our projects</Button>
-          </div>
-        </div>
-
-        {/* Intent finder */}
-        <div className="mt-14 animate-rise [animation-delay:.45s]">
-          <p className="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-paper/60">I want to</p>
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-paper/15 bg-paper/15 backdrop-blur-md md:grid-cols-4">
-            {intents.map((i) => (
-              <Link key={i.label} to={i.to} className="group flex items-center justify-between gap-3 bg-ink/60 p-4 transition hover:bg-paper hover:text-ink md:p-5">
-                <span>
-                  <span className="block font-display text-lg md:text-xl">{i.label}</span>
-                  <span className="text-xs text-paper/55 group-hover:text-muted">{i.note}</span>
-                </span>
-                <ArrowUpRight className="h-5 w-5 shrink-0 transition group-hover:rotate-45" />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
+const PuzzleScene = lazy(() => import('../components/three/PuzzleScene'))
+import Hero3D from '../components/Hero3D'
 
 function Marquee() {
   const areas = ['Nugegoda', 'Maharagama', 'Kottawa', 'Battaramulla', 'Rajagiriya', 'Pelawatte', 'Thalawathugoda', 'Piliyandala', 'Dehiwala', 'Homagama', 'Kesbewa', 'Pannipitiya']
@@ -110,7 +51,8 @@ function Services() {
             ))}
           </ol>
           <div className="reveal lg:col-span-6">
-            <div className="sticky top-28 overflow-hidden rounded-[1.75rem] bg-ink text-paper">
+            <Tilt max={6} className="sticky top-28 rounded-[1.75rem]">
+            <div className="overflow-hidden rounded-[1.75rem] bg-ink text-paper shadow-2xl shadow-ink/20">
               <div className="relative aspect-[4/3]">
                 {services.map((sv, i) => (
                   <img key={sv.slug} src={sv.image} alt={sv.title} className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${i === active ? 'scale-100 opacity-100' : 'scale-105 opacity-0'}`} />
@@ -125,37 +67,8 @@ function Services() {
                 </div>
               </div>
             </div>
+            </Tilt>
           </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Process() {
-  const steps = [
-    { t: 'Consult', d: 'Free site visit and a frank conversation about budget, land and lifestyle.' },
-    { t: 'Design', d: 'Our in-house architects draw plans and 3D views until it feels like home.' },
-    { t: 'Build', d: 'Itemised BOQ, stage payments and weekly photo updates from site.' },
-    { t: 'Hand over', d: 'Snag-free handover, documentation and a structural warranty.' },
-  ]
-  return (
-    <section className="relative overflow-hidden bg-ink py-24 text-paper md:py-32">
-      <div className="blueprint-grid-dark absolute inset-0" />
-      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-        <SectionHead no="02" light label="How we work" title={<>Four pieces that <em className="text-sand">lock together.</em></>} intro="Like the pieces of our logo, every stage connects to the next. No hand-offs between strangers, no gaps where costs creep in." />
-        <div className="mt-16 grid gap-4 md:grid-cols-4 md:gap-0">
-          {steps.map((s, i) => (
-            <div key={s.t} className="reveal relative" style={{ transitionDelay: `${i * 120}ms` }}>
-              <div className={`relative h-full rounded-3xl p-7 md:rounded-none ${i % 2 ? 'bg-blueprint' : 'bg-brick'} ${i === 0 ? 'md:rounded-l-3xl' : ''} ${i === 3 ? 'md:rounded-r-3xl' : ''}`}>
-                {/* puzzle knob */}
-                {i < 3 && <span className={`absolute -right-4 top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 rounded-full md:block ${i % 2 ? 'bg-blueprint' : 'bg-brick'}`} />}
-                <span className="font-mono text-xs text-paper/70">STEP 0{i + 1}</span>
-                <h3 className="mt-10 font-display text-3xl">{s.t}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-paper/80">{s.d}</p>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>
@@ -173,23 +86,22 @@ function FeaturedProjects() {
         </div>
         <div className="mt-14 grid gap-5 md:grid-cols-12">
           {featured.map((p, i) => (
-            <Link
-              key={p.slug}
-              to={`/projects/${p.slug}`}
-              className={`reveal group relative overflow-hidden rounded-[1.75rem] ${i === 0 ? 'md:col-span-7 md:row-span-2' : 'md:col-span-5'}`}
-              style={{ transitionDelay: `${i * 100}ms` }}
-            >
-              <img src={p.cover} alt={p.title} className={`w-full object-cover transition duration-700 group-hover:scale-105 ${i === 0 ? 'h-[420px] md:h-full' : 'h-[300px]'}`} />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
-              <div className="absolute left-5 top-5 rounded-full bg-paper/90 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-ink">{p.category} · {p.year}</div>
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-paper">
-                <div>
-                  <h3 className="font-display text-2xl md:text-3xl">{p.title}</h3>
-                  <p className="mt-1 flex items-center gap-1.5 text-sm text-paper/70"><MapPin className="h-3.5 w-3.5" />{p.location} · {p.area}</p>
+            <div key={p.slug} className={`reveal ${i === 0 ? 'md:col-span-7 md:row-span-2' : 'md:col-span-5'}`} style={{ transitionDelay: `${i * 100}ms` }}>
+              <Tilt className="h-full rounded-[1.75rem]">
+                <Link to={`/projects/${p.slug}`} className="group relative block h-full overflow-hidden rounded-[1.75rem] shadow-xl shadow-ink/10">
+                  <img src={p.cover} alt={p.title} className={`w-full object-cover transition duration-700 group-hover:scale-105 ${i === 0 ? 'h-[420px] md:h-full md:min-h-[620px]' : 'h-[300px]'}`} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
+                </Link>
+                <div className="pop-z-sm pointer-events-none absolute left-5 top-5 rounded-full bg-paper/90 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-ink">{p.category} · {p.year}</div>
+                <div className="pop-z pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-paper">
+                  <div>
+                    <h3 className="font-display text-2xl drop-shadow-lg md:text-3xl">{p.title}</h3>
+                    <p className="mt-1 flex items-center gap-1.5 text-sm text-paper/75"><MapPin className="h-3.5 w-3.5" />{p.location} · {p.area}</p>
+                  </div>
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper text-ink shadow-lg"><ArrowUpRight className="h-5 w-5" /></span>
                 </div>
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper text-ink transition group-hover:rotate-45 group-hover:bg-brick group-hover:text-white"><ArrowUpRight className="h-5 w-5" /></span>
-              </div>
-            </Link>
+              </Tilt>
+            </div>
           ))}
         </div>
       </div>
@@ -224,7 +136,9 @@ function ForSale() {
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {list.map((p, i) => (
-            <Link key={p.id} to="/properties" className="reveal group overflow-hidden rounded-[1.5rem] border border-line bg-white transition hover:-translate-y-1 hover:shadow-xl" style={{ transitionDelay: `${i * 100}ms` }}>
+            <div key={p.id} className="reveal" style={{ transitionDelay: `${i * 100}ms` }}>
+            <Tilt className="rounded-[1.5rem]">
+            <Link to="/properties" className="group block overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-sm transition hover:shadow-2xl">
               <div className="relative h-60 overflow-hidden">
                 <img src={p.image} alt={p.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <div className="absolute left-4 top-4"><StatusPill status={p.status} /></div>
@@ -239,6 +153,8 @@ function ForSale() {
                 </div>
               </div>
             </Link>
+            </Tilt>
+            </div>
           ))}
         </div>
       </div>
@@ -307,23 +223,35 @@ export function Faq({ no = '06' }: { no?: string }) {
   )
 }
 
+function InView({ children, className }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setShow(e.isIntersecting), { rootMargin: '200px' })
+    if (ref.current) io.observe(ref.current)
+    return () => io.disconnect()
+  }, [])
+  return <div ref={ref} className={className}>{show && children}</div>
+}
+
 export function QuoteCta() {
   return (
     <section className="px-5 pb-24 md:px-8">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brick text-white">
         <img src={img('1503387762-592deb58ef4e', 1600)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-multiply" />
-        <div className="relative grid gap-10 p-8 md:grid-cols-2 md:p-16">
-          <div>
+        <div className="relative grid items-center gap-6 p-8 md:grid-cols-12 md:p-14">
+          <div className="md:col-span-7">
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-white/75"><ShieldCheck className="h-4 w-4" /> Free · No obligation</div>
             <h2 className="mt-5 font-display text-4xl leading-[1.05] md:text-6xl">Let’s put the first piece in place.</h2>
-          </div>
-          <div className="flex flex-col justify-end gap-6">
-            <p className="text-lg text-white/85">Tell us about your land, your home or your idea. You’ll get an estimate and a call from our team within one working day.</p>
-            <div className="flex flex-wrap gap-3">
+            <p className="mt-5 max-w-lg text-lg text-white/85">Tell us about your land, your home or your idea. You’ll get an estimate and a call from our team within one working day.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <Button to="/quote" variant="ink">Request a quote</Button>
               <Button to="/contact" variant="light" className="!border-white/40">Talk to us</Button>
             </div>
           </div>
+          <InView className="h-64 md:col-span-5 md:h-80">
+            <Suspense fallback={null}><PuzzleScene /></Suspense>
+          </InView>
         </div>
       </div>
     </section>
@@ -334,10 +262,9 @@ export default function Home() {
   const ref = useReveal()
   return (
     <div ref={ref}>
-      <Hero />
+      <Hero3D />
       <Marquee />
       <Services />
-      <Process />
       <FeaturedProjects />
       <Stats />
       <ForSale />

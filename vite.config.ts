@@ -6,4 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
+  // three.js is lazy-loaded in its own chunk; it's expected to be large.
+  build: { chunkSizeWarningLimit: 1000 },
 })

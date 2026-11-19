@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { img, services, site } from '../data/site'
 import { addRequest } from '../lib/demoStore'
-import { Button, FacebookIcon, PageHero, WhatsAppIcon, useReveal } from '../components/ui'
+import { Button, FacebookIcon, PageHero, Tilt, WhatsAppIcon, useReveal } from '../components/ui'
 
 export default function Contact() {
   const ref = useReveal()
@@ -31,11 +31,13 @@ export default function Contact() {
       <section className="relative z-10 mx-auto -mt-12 max-w-7xl px-5 md:px-8">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((c) => (
-            <a key={c.title} href={c.href} target="_blank" rel="noreferrer" className="reveal group rounded-[1.5rem] border border-line bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <Tilt key={c.title} className="reveal rounded-[1.5rem]">
+            <a href={c.href} target="_blank" rel="noreferrer" className="group block h-full rounded-[1.5rem] border border-line bg-white p-6 shadow-sm transition hover:shadow-2xl">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-paper text-brick transition group-hover:bg-brick group-hover:text-white"><c.icon className="h-5 w-5" /></span>
               <div className="mt-5 font-mono text-[0.65rem] uppercase tracking-widest text-muted">{c.title}</div>
               <div className="mt-1 font-semibold">{c.value}</div>
             </a>
+            </Tilt>
           ))}
         </div>
       </section>

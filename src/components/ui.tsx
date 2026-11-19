@@ -116,14 +116,27 @@ export function FacebookIcon({ className = 'h-5 w-5' }: { className?: string }) 
   )
 }
 
-/** Page hero for inner pages. */
+/** Page hero for inner pages: photo + perspective blueprint floor that respond to the pointer. */
 export function PageHero({ no, label, title, intro, image }: { no: string; label: string; title: ReactNode; intro: ReactNode; image: string }) {
+  const ref = useParallax<HTMLElement>()
   return (
-    <section className="relative overflow-hidden bg-ink pb-20 pt-40 text-paper md:pb-28 md:pt-48">
-      <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
-      <div className="blueprint-grid-dark absolute inset-0" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
-      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+    <section ref={ref} className="relative overflow-hidden bg-ink pb-24 pt-40 text-paper [perspective:900px] md:pb-32 md:pt-52">
+      <img
+        src={image}
+        alt=""
+        className="absolute -inset-[5%] h-[110%] w-[110%] object-cover opacity-30 transition-transform duration-500 ease-out"
+        style={{ transform: 'translate3d(calc(var(--mx, 0) * -22px), calc(var(--my, 0) * -14px), 0)' }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/30" />
+      {/* Blueprint floor receding into the distance */}
+      <div
+        className="blueprint-floor absolute -inset-x-1/2 -bottom-[40%] h-[90%] origin-bottom"
+        style={{ transform: 'rotateX(72deg) rotateZ(calc(var(--mx, 0) * 3deg))' }}
+      />
+      <div
+        className="relative mx-auto max-w-7xl px-5 transition-transform duration-500 ease-out md:px-8"
+        style={{ transform: 'translate3d(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 6px), 0)' }}
+      >
         <div className="animate-rise"><SheetLabel no={no} light>{label}</SheetLabel></div>
         <h1 className="mt-6 max-w-4xl animate-rise font-display text-5xl leading-[1.02] tracking-tight [animation-delay:.1s] md:text-7xl">{title}</h1>
         <p className="mt-6 max-w-2xl animate-rise text-lg text-paper/70 [animation-delay:.2s]">{intro}</p>
@@ -145,4 +158,54 @@ export function StatusPill({ status }: { status: string }) {
     Draft: 'bg-stone-200 text-stone-600',
   }
   return <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${map[status] ?? 'bg-stone-100'}`}>{status}</span>
+}
+
+/** Card that tilts toward the pointer in 3D with a moving glare. Children with .pop-z float above it. */
+export function Tilt({ children, className = '', max = 9, glare = true }: { children: ReactNode; className?: string; max?: number; glare?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const move = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return
+    const el = ref.current!
+    const r = el.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width
+    const y = (e.clientY - r.top) / r.height
+    el.classList.add('active')
+    el.style.setProperty('--rx', `${(0.5 - y) * max}deg`)
+    el.style.setProperty('--ry', `${(x - 0.5) * max}deg`)
+    el.style.setProperty('--gx', `${x * 100}%`)
+    el.style.setProperty('--gy', `${y * 100}%`)
+  }
+  const leave = () => {
+    const el = ref.current!
+    el.classList.remove('active')
+    el.style.setProperty('--rx', '0deg')
+    el.style.setProperty('--ry', '0deg')
+  }
+  return (
+    <div ref={ref} onPointerMove={move} onPointerLeave={leave} className={`tilt relative ${className}`}>
+      {children}
+      {glare && <span className="tilt-glare" />}
+    </div>
+  )
+}
+
+/** Tracks the pointer over an element and exposes it as CSS vars --mx / --my in the range -1..1. */
+export function useParallax<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || window.matchMedia('(pointer: coarse)').matches) return
+    let raf = 0
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect()
+        el.style.setProperty('--mx', String(((e.clientX - r.left) / r.width - 0.5) * 2))
+        el.style.setProperty('--my', String(((e.clientY - r.top) / r.height - 0.5) * 2))
+      })
+    }
+    el.addEventListener('pointermove', onMove)
+    return () => { el.removeEventListener('pointermove', onMove); cancelAnimationFrame(raf) }
+  }, [])
+  return ref
 }

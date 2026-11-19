@@ -1,6 +1,6 @@
 import { Award, HandCoins, HardHat, Leaf, Sparkles, Users } from 'lucide-react'
 import { img, team } from '../data/site'
-import { PageHero, SectionHead, useReveal } from '../components/ui'
+import { PageHero, SectionHead, Tilt, useReveal } from '../components/ui'
 import { QuoteCta } from './Home'
 
 const values = [
@@ -25,14 +25,14 @@ export default function About() {
       <PageHero no="05" label="About us" title={<>We don’t just build houses. We put <em className="text-sand">lives in place.</em></>} intro="Design Homes & Constructions is a Nugegoda-based design-and-build company bringing architecture, construction and real estate together under one roof." image={img('1503387762-592deb58ef4e', 1800)} />
 
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 md:px-8 lg:grid-cols-2">
-        <div className="reveal relative">
+        <Tilt max={5} className="reveal rounded-[1.75rem]" glare={false}>
           <img src={img('1504307651254-35680f356dfd', 1100)} alt="Our team on site" className="aspect-[4/5] w-full rounded-[1.75rem] object-cover" />
-          <img src={img('1600210492486-724fe5c67fb0', 700)} alt="Finished interior" className="absolute -bottom-10 -right-4 hidden aspect-square w-56 rounded-[1.5rem] border-8 border-paper object-cover shadow-xl md:block" />
-          <div className="absolute -left-4 top-10 rounded-2xl bg-brick p-5 text-white shadow-xl">
+          <img src={img('1600210492486-724fe5c67fb0', 700)} alt="Finished interior" className="pop-z absolute -bottom-10 -right-4 hidden aspect-square w-56 rounded-[1.5rem] border-8 border-paper object-cover shadow-2xl md:block" />
+          <div className="pop-z absolute -left-4 top-10 rounded-2xl bg-brick p-5 text-white shadow-2xl">
             <div className="font-display text-5xl">12+</div>
             <div className="font-mono text-[0.65rem] uppercase tracking-widest">years building</div>
           </div>
-        </div>
+        </Tilt>
         <div>
           <SectionHead no="A" label="Our story" title={<>Started with a toolbox. Grew with <em className="text-brick">trust.</em></>} />
           <div className="reveal mt-6 space-y-4 text-lg leading-relaxed text-muted">
@@ -64,9 +64,11 @@ export default function About() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((m, i) => (
             <div key={m.name} className="reveal group" style={{ transitionDelay: `${i * 80}ms` }}>
-              <div className="overflow-hidden rounded-[1.5rem] bg-paper-2">
-                <img src={m.image} alt={m.name} className="aspect-[4/5] w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
-              </div>
+              <Tilt className="rounded-[1.5rem]">
+                <div className="overflow-hidden rounded-[1.5rem] bg-paper-2 shadow-lg shadow-ink/10">
+                  <img src={m.image} alt={m.name} className="aspect-[4/5] w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+                </div>
+              </Tilt>
               <h3 className="mt-4 font-display text-xl">{m.name}</h3>
               <p className="text-sm text-muted">{m.role}</p>
             </div>

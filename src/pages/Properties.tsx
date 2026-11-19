@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { Bath, BedDouble, CheckCircle2, MapPin, Ruler, X } from 'lucide-react'
 import { img, properties, type Property } from '../data/site'
 import { addRequest } from '../lib/demoStore'
-import { Button, PageHero, StatusPill, useReveal } from '../components/ui'
+import { Button, PageHero, StatusPill, Tilt, useReveal } from '../components/ui'
 
 const types = ['All', 'House', 'Luxury House', 'Land'] as const
 
@@ -39,7 +39,9 @@ export default function Properties() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {list.map((p) => (
-            <article key={p.id} className={`reveal flex flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white transition hover:shadow-xl ${p.status === 'Sold' ? 'opacity-70' : ''}`}>
+            <div key={p.id} className="reveal">
+            <Tilt max={7} className="h-full rounded-[1.5rem]">
+            <article className={`flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-sm transition hover:shadow-2xl ${p.status === 'Sold' ? 'opacity-70' : ''}`}>
               <div className="relative h-60 overflow-hidden">
                 <img src={p.image} alt={p.title} className={`h-full w-full object-cover ${p.status === 'Sold' ? 'grayscale' : ''}`} />
                 <div className="absolute left-4 top-4 flex gap-2"><StatusPill status={p.status} /></div>
@@ -62,6 +64,8 @@ export default function Properties() {
                 </div>
               </div>
             </article>
+            </Tilt>
+            </div>
           ))}
         </div>
         {list.length === 0 && <p className="py-20 text-center text-muted">No listings match these filters right now.</p>}
