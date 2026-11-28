@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { Building2, ExternalLink, FolderKanban, Inbox, LayoutDashboard, LogOut, Menu, Settings, X } from 'lucide-react'
 import { LogoMark } from '../../components/ui'
 import { getRequests } from '../../lib/demoStore'
+import { site } from '../../data/site'
 
 const AUTH = 'dh-demo-admin'
 export const isAuthed = () => { try { return sessionStorage.getItem(AUTH) === '1' } catch { return false } }
@@ -29,11 +30,11 @@ export function AdminLogin() {
           className="w-full max-w-sm"
           onSubmit={(e) => { e.preventDefault(); setLoading(true); setTimeout(() => { setAuthed(true); nav('/admin/dashboard') }, 600) }}
         >
-          <div className="mb-8 lg:hidden"><LogoMark className="h-12 w-12" /></div>
+          <div className="mb-8 lg:hidden"><LogoMark className="h-12 w-auto" /></div>
           <h2 className="font-display text-3xl">Sign in</h2>
           <p className="mt-2 text-sm text-muted">Demo mode: any email and password will work.</p>
           <div className="mt-8 space-y-4">
-            <div><label className="label">Email</label><input required type="email" className="field" defaultValue="owner@designhomes.lk" /></div>
+            <div><label className="label">Email</label><input required type="email" className="field" defaultValue={site.email} /></div>
             <div><label className="label">Password</label><input required type="password" className="field" defaultValue="demo-password" /></div>
           </div>
           <button className="mt-6 w-full rounded-xl bg-ink py-3.5 font-semibold text-paper transition hover:bg-ink-2">{loading ? 'Signing in…' : 'Sign in'}</button>
@@ -58,7 +59,7 @@ export default function AdminLayout() {
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-6 py-6 text-paper">
-        <LogoMark className="h-8 w-8" />
+        <LogoMark className="h-7 w-auto" />
         <div className="leading-tight"><div className="font-display text-lg">Design Homes</div><div className="font-mono text-[0.6rem] uppercase tracking-widest text-paper/50">Owner portal</div></div>
       </div>
       <nav className="flex-1 space-y-1 px-3">
@@ -91,7 +92,7 @@ export default function AdminLayout() {
           <button className="lg:hidden" aria-label="Menu" onClick={() => setOpen(true)}>{open ? <X /> : <Menu />}</button>
           <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Demo preview, changes are not saved to a server</span>
           <div className="flex items-center gap-3">
-            <div className="hidden text-right text-sm sm:block"><div className="font-semibold">Owner</div><div className="text-xs text-muted">owner@designhomes.lk</div></div>
+            <div className="hidden text-right text-sm sm:block"><div className="font-semibold">Owner</div><div className="text-xs text-muted">{site.email}</div></div>
             <span className="grid h-9 w-9 place-items-center rounded-full bg-brick text-sm font-bold text-white">DH</span>
           </div>
         </header>

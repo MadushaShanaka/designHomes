@@ -182,7 +182,10 @@ function Testimonials() {
             <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
               <div className="flex items-center gap-4">
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-ink font-display text-lg text-paper">{t.name.split(' ').map((w) => w[0]).join('')}</span>
-                <div><div className="font-semibold">{t.name}</div><div className="text-sm text-muted">{t.role}</div></div>
+                <div>
+                  <div className="font-semibold">{t.name}</div>
+                  <div className="text-sm text-muted">{t.role} · <Link to={`/projects/${t.project}`} className="text-brick hover:underline">See the project</Link></div>
+                </div>
               </div>
               <div className="flex gap-2">
                 {testimonials.map((_, k) => (

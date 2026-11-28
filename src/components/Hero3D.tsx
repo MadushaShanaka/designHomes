@@ -15,7 +15,7 @@ const stages = [
 
 const intents = [
   { label: 'Buy a home', to: '/properties', note: 'Ready & luxury houses' },
-  { label: 'Build on my land', to: '/quote?service=new-construction', note: 'Design + construction' },
+  { label: 'Build on your own land', to: '/quote?service=new-construction', note: 'Design + construction' },
   { label: 'Renovate', to: '/quote?service=renovation', note: 'Colombo area' },
   { label: 'Buy land', to: '/properties?type=Land', note: 'Title-checked plots' },
 ]

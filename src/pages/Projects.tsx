@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight, Calendar, ChevronLeft, ChevronRight, MapPin, Maximize2, Timer, X } from 'lucide-react'
-import { img, projects, type Project } from '../data/site'
+import { ArrowLeft, ArrowUpRight, Calendar, ChevronLeft, ChevronRight, KeyRound, MapPin, Maximize2, Quote, Star, Timer, X } from 'lucide-react'
+import { img, projects, type OwnerFeedback, type Project } from '../data/site'
 import { Button, PageHero, Tilt, useReveal } from '../components/ui'
 import { QuoteCta } from './Home'
 
@@ -50,6 +50,11 @@ function ProjectCard({ p, tall }: { p: Project; tall: boolean }) {
           <img src={p.cover} alt={p.title} className={`w-full object-cover transition duration-700 group-hover:scale-105 ${tall ? 'aspect-[4/5]' : 'aspect-[4/3]'}`} />
         </div>
         <span className="pop-z absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-paper text-ink opacity-0 shadow-lg transition group-hover:opacity-100"><ArrowUpRight className="h-5 w-5" /></span>
+        {p.ownerFeedback && (
+          <span className="pop-z absolute bottom-5 left-5 flex items-center gap-1.5 rounded-full bg-paper/95 px-3.5 py-2 text-xs font-semibold text-ink shadow-lg backdrop-blur">
+            <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />{p.ownerFeedback.rating.toFixed(1)} · Owner review
+          </span>
+        )}
       </Tilt>
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
@@ -120,6 +125,8 @@ export function ProjectDetail() {
         </div>
       </section>
 
+      {p.ownerFeedback && <OwnerFeedbackSection f={p.ownerFeedback} />}
+
       <Link to={`/projects/${next.slug}`} className="group relative block overflow-hidden bg-ink py-20 text-paper">
         <img src={next.cover} alt="" className="absolute inset-0 h-full w-full object-cover opacity-20 transition duration-700 group-hover:scale-105 group-hover:opacity-30" />
         <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
@@ -140,5 +147,36 @@ export function ProjectDetail() {
         </div>
       )}
     </div>
+  )
+}
+
+/** Feedback from the property owner, added after the project is handed over. */
+function OwnerFeedbackSection({ f }: { f: OwnerFeedback }) {
+  const initials = f.name.split(' ').map((w) => w[0]).join('')
+  return (
+    <section className="bg-paper-2 py-20 md:py-28">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 md:px-8 lg:grid-cols-12">
+        <div className="reveal lg:col-span-4">
+          <span className="font-mono text-xs uppercase tracking-[0.22em] text-brick">After handover</span>
+          <h2 className="mt-4 font-display text-4xl leading-tight tracking-tight md:text-5xl">In the owner’s <em className="text-brick">words.</em></h2>
+          <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-line bg-white px-4 py-2.5 text-sm">
+            <KeyRound className="h-4 w-4 text-brick" />Keys handed over <span className="font-semibold">{f.handedOver}</span>
+          </div>
+        </div>
+        <figure className="reveal relative rounded-[1.75rem] bg-white p-8 shadow-sm md:p-12 lg:col-span-8">
+          <Quote className="h-10 w-10 text-brick" />
+          <blockquote className="mt-6 font-display text-2xl leading-snug md:text-[2rem]">{f.quote}</blockquote>
+          <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-ink font-display text-lg text-paper">{initials}</span>
+              <div><div className="font-semibold">{f.name}</div><div className="text-sm text-muted">{f.role}</div></div>
+            </div>
+            <span className="flex gap-0.5" aria-label={`${f.rating} out of 5 stars`}>
+              {[...Array(5)].map((_, k) => <Star key={k} className={`h-5 w-5 ${k < f.rating ? 'fill-amber-500 text-amber-500' : 'text-ink/15'}`} />)}
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   )
 }

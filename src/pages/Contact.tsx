@@ -35,7 +35,7 @@ export default function Contact() {
             <a href={c.href} target="_blank" rel="noreferrer" className="group block h-full rounded-[1.5rem] border border-line bg-white p-6 shadow-sm transition hover:shadow-2xl">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-paper text-brick transition group-hover:bg-brick group-hover:text-white"><c.icon className="h-5 w-5" /></span>
               <div className="mt-5 font-mono text-[0.65rem] uppercase tracking-widest text-muted">{c.title}</div>
-              <div className="mt-1 font-semibold">{c.value}</div>
+              <div className="mt-1 font-semibold [overflow-wrap:anywhere]">{c.value}</div>
             </a>
             </Tilt>
           ))}
@@ -64,7 +64,7 @@ export default function Contact() {
                   <div><label className="label">Topic</label>
                     <select name="topic" className="field">
                       <option>General enquiry</option>
-                      {services.map((s) => <option key={s.slug}>{s.title}</option>)}
+                      {services.map((s) => <option key={s.slug} value={s.title}>{s.title === 'Luxury House Selling' ? 'Our luxury house selling' : s.title}</option>)}
                     </select>
                   </div>
                 </div>
@@ -79,7 +79,7 @@ export default function Contact() {
             <iframe title="Office location" src={site.mapEmbed} className="h-80 w-full grayscale-[40%]" loading="lazy" />
           </div>
           <div className="rounded-[1.75rem] bg-ink p-7 text-paper">
-            <div className="flex gap-4"><MapPin className="h-5 w-5 shrink-0 text-sand" /><div><div className="font-semibold">Head office</div><div className="text-paper/70">{site.address}</div></div></div>
+            <div className="flex gap-4"><MapPin className="h-5 w-5 shrink-0 text-sand" /><div><div className="font-semibold">Head office</div><div className="text-paper/70">{site.address}</div><div className="mt-1 text-sm text-sand">Serving {site.serving}</div></div></div>
             <div className="mt-5 flex gap-4"><Clock className="h-5 w-5 shrink-0 text-sand" /><div><div className="font-semibold">Opening hours</div><div className="text-paper/70">{site.hours}<br />Sunday by appointment</div></div></div>
           </div>
         </div>

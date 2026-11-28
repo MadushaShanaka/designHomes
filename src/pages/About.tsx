@@ -1,12 +1,12 @@
-import { Award, HandCoins, HardHat, Leaf, Sparkles, Users } from 'lucide-react'
+import { Award, ClipboardCheck, HandCoins, HardHat, Leaf, Sparkles, Users } from 'lucide-react'
 import { img, team } from '../data/site'
-import { PageHero, SectionHead, Tilt, useReveal } from '../components/ui'
+import { LogoMark, PageHero, SectionHead, Tilt, useReveal } from '../components/ui'
 import { QuoteCta } from './Home'
 
 const values = [
   { icon: Users, t: 'One team, start to finish', d: 'Architects, engineers and builders work under one roof, so nothing gets lost between design and site.' },
   { icon: HandCoins, t: 'Honest, itemised pricing', d: 'Detailed BOQs and stage payments. You always know what you’re paying for.' },
-  { icon: HardHat, t: 'Quality you can inspect', d: 'Engineer-supervised sites, tested materials and a structural warranty on every home.' },
+  { icon: ClipboardCheck, t: 'Every step, checked off', d: 'Every stage follows our Building Check List, so no step is ever missed, from the first footing to the final finish.' },
   { icon: Leaf, t: 'Built for our climate', d: 'Cross-ventilation, deep eaves and shaded glazing for cooler homes and lower bills.' },
 ]
 
@@ -38,7 +38,7 @@ export default function About() {
           <div className="reveal mt-6 space-y-4 text-lg leading-relaxed text-muted">
             <p>We began as a small renovation crew in Nugegoda. Clients kept asking us to design the next extension, then the next house, so we brought architects into the team.</p>
             <p>Today we design and build homes on clients’ land, develop and sell our own houses and luxury residences, sell verified land and manage projects for people who already have a contractor.</p>
-            <p className="text-ink">Like the puzzle pieces in our logo, we believe a great home happens when every piece fits: design, budget, engineering and the people who live there.</p>
+            <p className="flex items-start gap-4 text-ink"><LogoMark className="mt-1.5 h-7 w-auto shrink-0" /><span>Like the puzzle pieces in our logo, we believe a great home happens when every piece fits: design, budget, engineering and the people who live there.</span></p>
           </div>
         </div>
       </section>

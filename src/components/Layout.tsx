@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Clock, Mail, MapPin, Menu, Phone, X } from 'lucide-react'
+import { ArrowUpRight, Clock, Mail, Map as MapIcon, MapPin, Menu, Phone, X } from 'lucide-react'
 import { services, site } from '../data/site'
 import { FacebookIcon, Logo, WhatsAppIcon } from './ui'
 
@@ -46,7 +46,7 @@ function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href={site.phoneHref} className={`hidden items-center gap-2 text-sm font-semibold md:flex ${solid ? 'text-ink' : 'text-paper'}`}>
+          <a href={site.phoneHref} className={`hidden items-center gap-2 whitespace-nowrap text-sm font-semibold md:flex lg:hidden xl:flex ${solid ? 'text-ink' : 'text-paper'}`}>
             <Phone className="h-4 w-4" /> {site.phone}
           </a>
           <Link to="/quote" className="ml-3 hidden items-center gap-1.5 rounded-full bg-brick px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brick-2 sm:inline-flex">
@@ -110,8 +110,9 @@ function Footer() {
             <h4 className="font-mono text-xs uppercase tracking-[0.2em] text-sand">Visit / Call</h4>
             <ul className="mt-5 space-y-4 text-paper/70">
               <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brick" />{site.address}</li>
+              <li className="flex gap-3"><MapIcon className="mt-0.5 h-4 w-4 shrink-0 text-brick" />Serving {site.serving}</li>
               <li className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-brick" /><a href={site.phoneHref}>{site.phone}</a></li>
-              <li className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-brick" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-brick" /><a href={`mailto:${site.email}`} className="min-w-0 [overflow-wrap:anywhere]">{site.email}</a></li>
               <li className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brick" />{site.hours}</li>
             </ul>
           </div>

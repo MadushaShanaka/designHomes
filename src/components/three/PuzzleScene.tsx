@@ -3,24 +3,61 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
 import * as THREE from 'three'
 
+/**
+ * Outline of a square jigsaw piece, matching the 2D LogoMark in ui.tsx.
+ * Edges run clockwise from the top: 1 = knob out, -1 = socket in, 0 = flat.
+ * Works in y-up coordinates; (x, y) is the piece's top-left corner.
+ */
+function pieceShape(x: number, y: number, s: number, edges: [number, number, number, number]) {
+  const corners = [[x, y], [x + s, y], [x + s, y - s], [x, y - s]]
+  const w = 0.06 * s // neck half-width
+  const r = 0.12 * s // knob radius
+  const c = 0.16 * s // knob centre distance from the edge
+  const h = c - Math.sqrt(r * r - w * w)
+  const shape = new THREE.Shape()
+  shape.moveTo(corners[0][0], corners[0][1])
+  edges.forEach((kind, i) => {
+    const [ax, ay] = corners[i]
+    const [bx, by] = corners[(i + 1) % 4]
+    if (kind !== 0) {
+      const dx = (bx - ax) / s, dy = (by - ay) / s
+      // Outward normal for a clockwise (in y-up: clockwise) outline, flipped for sockets.
+      const nx = -dy * kind, ny = dx * kind
+      const mx = (ax + bx) / 2, my = (ay + by) / 2
+      const cx = mx + nx * c, cy = my + ny * c
+      const p2 = [mx - dx * w + nx * h, my - dy * w + ny * h]
+      const p3 = [mx + dx * w + nx * h, my + dy * w + ny * h]
+      shape.lineTo(mx - dx * w, my - dy * w)
+      shape.lineTo(p2[0], p2[1])
+      // Go the long way round the circle from p2 to p3.
+      const a0 = Math.atan2(p2[1] - cy, p2[0] - cx)
+      let d = Math.atan2(p3[1] - cy, p3[0] - cx) - a0
+      d = Math.atan2(Math.sin(d), Math.cos(d))
+      d -= Math.sign(d) * Math.PI * 2
+      for (let k = 1; k <= 40; k++) {
+        const a = a0 + (d * k) / 40
+        shape.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r)
+      }
+      shape.lineTo(mx + dx * w, my + dy * w)
+    }
+    shape.lineTo(bx, by)
+  })
+  return shape
+}
+
 /** The two interlocking puzzle pieces from the Design Homes logo, extruded in 3D. */
 function usePieces() {
   return useMemo(() => {
-    const red = new THREE.Shape()
-    red.moveTo(0, 0); red.lineTo(2, 0); red.lineTo(2, 0.62)
-    red.absarc(2, 1, 0.38, -Math.PI / 2, Math.PI / 2, false)
-    red.lineTo(2, 2); red.lineTo(0, 2); red.lineTo(0, 0)
-
-    const blue = new THREE.Shape()
-    blue.moveTo(2, 0); blue.lineTo(4, 0); blue.lineTo(4, 2); blue.lineTo(2, 2); blue.lineTo(2, 1.38)
-    blue.absarc(2, 1, 0.38, Math.PI / 2, -Math.PI / 2, true)
-    blue.lineTo(2, 0)
-
-    const opts: THREE.ExtrudeGeometryOptions = { depth: 0.45, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 4, curveSegments: 32 }
+    const s = 1.6
+    const red = pieceShape(0, 0, s, [-1, 1, -1, -1])
+    const blue = pieceShape(s, 0, s, [1, 1, -1, -1])
+    const opts: THREE.ExtrudeGeometryOptions = { depth: 0.36, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.035, bevelSegments: 4, curveSegments: 24 }
     const r = new THREE.ExtrudeGeometry(red, opts)
     const b = new THREE.ExtrudeGeometry(blue, opts)
-    r.translate(-2, -1, -0.27)
-    b.translate(-2, -1, -0.27)
+    // Centre the pair (logo is 2.28s wide, 1.28s tall incl. the blue top knob).
+    const ox = -1.14 * s, oy = 0.5 * s - 0.14 * s
+    r.translate(ox, oy, -0.2)
+    b.translate(ox, oy, -0.2)
     return { r, b }
   }, [])
 }
@@ -45,10 +82,10 @@ function Pieces() {
   return (
     <group ref={group}>
       <mesh ref={red} geometry={r} castShadow>
-        <meshStandardMaterial color="#f4efe6" roughness={0.4} metalness={0.02} />
+        <meshStandardMaterial color="#f20707" roughness={0.38} metalness={0.02} />
       </mesh>
       <mesh ref={blue} geometry={b} castShadow>
-        <meshStandardMaterial color="#2458b3" roughness={0.35} metalness={0.05} />
+        <meshStandardMaterial color="#1510a8" roughness={0.35} metalness={0.05} />
       </mesh>
     </group>
   )

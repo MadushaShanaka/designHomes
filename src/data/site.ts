@@ -8,16 +8,16 @@ export const site = {
   name: 'Design Homes',
   fullName: 'Design Homes & Constructions',
   tagline: 'Every piece, in its place.',
-  // TODO: confirm real contact details with the owner
-  phone: '+94 77 123 4567',
-  phoneHref: 'tel:+94771234567',
-  whatsapp: 'https://wa.me/94771234567',
-  email: 'info@designhomes.lk',
-  address: 'High Level Road, Nugegoda, Sri Lanka',
+  phone: '071 320 8611',
+  phoneHref: 'tel:+94713208611',
+  whatsapp: 'https://wa.me/94713208611',
+  email: 'designhomesconstruction@gmail.com',
+  address: '194/1, Stanly Thilakarathne Mw, Nugegoda 10250, Sri Lanka',
+  serving: 'Nugegoda, Sri Lanka',
   hours: 'Mon – Sat, 8.30am – 6.00pm',
   facebook: 'https://www.facebook.com/designhomes.lk',
   mapEmbed:
-    'https://www.google.com/maps?q=Nugegoda,+Sri+Lanka&output=embed',
+    'https://www.google.com/maps?q=194%2F1+Stanly+Thilakarathne+Mawatha,+Nugegoda+10250,+Sri+Lanka&output=embed',
 }
 
 export type Service = {
@@ -77,8 +77,8 @@ export const services: Service[] = [
     no: '05',
     title: 'Project Management & Consultation',
     short: 'Independent oversight that keeps budgets honest.',
-    body: 'Already have a contractor? We act as your eyes on site: cost control, quality checks, scheduling and expert advice when decisions matter.',
-    points: ['Cost & quality audits', 'Schedule tracking', 'Expert second opinion'],
+    body: 'Expert quantity surveying, engineering and architecture advice, with a clear cost estimate before work begins and tight control of every expense once building starts. Already have a contractor? We’ll be your eyes on site.',
+    points: ['Quantity surveying', 'Engineering & architecture consultation', 'Cost estimate before you build', 'Expense control during construction'],
     image: img('1503387762-592deb58ef4e'),
     icon: 'clipboard',
   },
@@ -97,7 +97,7 @@ export const services: Service[] = [
     no: '07',
     title: 'Real Estate & Land Sales',
     short: 'Verified bare land and plots ready to build on.',
-    body: 'Carefully selected plots with clear titles, road access and utilities, which we can also design and build on for you.',
+    body: 'Carefully selected plots with clear titles, road access and utilities, which we can also design and build on for you. Share your exact requirements and preferred location with us, and we’ll find the plot that fits.',
     points: ['Title-checked plots', 'Build-ready land', 'Land + house packages'],
     image: img('1500382017468-9049fed747ef'),
     icon: 'map',
@@ -116,6 +116,17 @@ export type Project = {
   gallery: string[]
   summary: string
   featured?: boolean
+  /** Added after handover; shown on the project page and in the homepage testimonials. */
+  ownerFeedback?: OwnerFeedback
+}
+
+export type OwnerFeedback = {
+  quote: string
+  name: string
+  /** e.g. "Homeowner" or "Villa owner" */
+  role: string
+  rating: number // 1 to 5
+  handedOver: string // e.g. "March 2025"
 }
 
 export const projects: Project[] = [
@@ -131,6 +142,13 @@ export const projects: Project[] = [
     gallery: [img('1600596542815-ffad4c1539a9'), img('1600210492486-724fe5c67fb0'), img('1600607687644-c7171b42498f'), img('1600566752355-35792bedcfea')],
     summary: 'A four-bedroom tropical modern villa wrapped around a central courtyard and lap pool, designed for cross-ventilation and soft daylight.',
     featured: true,
+    ownerFeedback: {
+      quote: 'The in-house architect understood exactly what we wanted. Design and construction talked to each other, so nothing was lost in translation.',
+      name: 'Ruwan Jayasinghe',
+      role: 'Villa owner',
+      rating: 5,
+      handedOver: 'August 2025',
+    },
   },
   {
     slug: 'kottawa-residence',
@@ -144,6 +162,13 @@ export const projects: Project[] = [
     gallery: [img('1600047509807-ba8f99d2cdde'), img('1513694203232-719a280e022f'), img('1556911220-bff31c812dba'), img('1595526114035-0d45ed16cfbf')],
     summary: 'A two-storey family home built on the client’s own land: brick feature walls, open-plan living and a rooftop terrace.',
     featured: true,
+    ownerFeedback: {
+      quote: 'They built our home on our own land in Kottawa and kept to the budget they promised. The weekly photo updates meant we never worried, even while living abroad.',
+      name: 'Nadeesha Perera',
+      role: 'Homeowner',
+      rating: 5,
+      handedOver: 'May 2025',
+    },
   },
   {
     slug: 'battaramulla-glasshouse',
@@ -169,6 +194,13 @@ export const projects: Project[] = [
     cover: img('1507089947368-19c1da9775ae'),
     gallery: [img('1507089947368-19c1da9775ae'), img('1600566753190-17f0baa2a6c3'), img('1600607687939-ce8a6c25118c')],
     summary: 'A 1990s house transformed with a new kitchen, opened-up living areas, new roofing and full rewiring, all while the family lived on site.',
+    ownerFeedback: {
+      quote: 'Our renovation was finished in four months with the family still living in the house. Clean, polite and very professional crew.',
+      name: 'Dilini Fernando',
+      role: 'Renovation client',
+      rating: 5,
+      handedOver: 'October 2024',
+    },
   },
   {
     slug: 'piliyandala-twin',
@@ -242,23 +274,10 @@ export const properties: Property[] = [
   { id: 'P-106', title: 'Land with Paddy View', type: 'Land', location: 'Homagama', price: 'LKR 950,000 / perch', status: 'Sold', size: '40 Perches', image: img('1449844908441-8829872d2607', 900) },
 ]
 
-export const testimonials = [
-  {
-    quote: 'They built our home on our own land in Kottawa and kept to the budget they promised. The weekly photo updates meant we never worried, even while living abroad.',
-    name: 'Nadeesha Perera',
-    role: 'Homeowner, Kottawa',
-  },
-  {
-    quote: 'The in-house architect understood exactly what we wanted. Design and construction talked to each other, so nothing was lost in translation.',
-    name: 'Ruwan Jayasinghe',
-    role: 'Villa owner, Pelawatte',
-  },
-  {
-    quote: 'Our renovation was finished in four months with the family still living in the house. Clean, polite and very professional crew.',
-    name: 'Dilini Fernando',
-    role: 'Renovation client, Nugegoda',
-  },
-]
+/** Homepage testimonials come from owner feedback on completed projects. */
+export const testimonials = projects
+  .filter((p) => p.ownerFeedback)
+  .map((p) => ({ ...p.ownerFeedback!, role: `${p.ownerFeedback!.role}, ${p.location}`, project: p.slug }))
 
 export const team = [
   { name: 'Arch. Kasun Wickramasinghe', role: 'Principal Architect', image: img('1500648767791-00dcc994a43e', 500) },

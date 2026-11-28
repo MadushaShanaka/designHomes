@@ -5,24 +5,56 @@ import {
 } from 'lucide-react'
 import type { Service } from '../data/site'
 
-/** Placeholder mark inspired by the puzzle-piece logo. Swap for the real logo file. */
-export function LogoMark({ className = 'h-9 w-9' }: { className?: string }) {
+/** Edge features for a jigsaw piece, clockwise from the top: 1 = knob out, -1 = socket in, 0 = flat. */
+type Edges = [number, number, number, number]
+
+/** Builds an SVG path for a square jigsaw piece of side s at (x, y). */
+function piecePath(x: number, y: number, s: number, edges: Edges) {
+  const corners = [[x, y], [x + s, y], [x + s, y + s], [x, y + s]]
+  const w = 0.06 * s // neck half-width
+  const r = 0.12 * s // knob radius
+  const h = 0.16 * s - Math.sqrt(r * r - w * w) // neck length before the round head
+  const f = (n: number) => +n.toFixed(2)
+  let d = `M${corners[0][0]} ${corners[0][1]}`
+  edges.forEach((kind, i) => {
+    const [ax, ay] = corners[i]
+    const [bx, by] = corners[(i + 1) % 4]
+    if (kind !== 0) {
+      const dx = (bx - ax) / s, dy = (by - ay) / s // edge direction
+      const nx = dy * kind, ny = -dx * kind // outward for a knob, inward for a socket
+      const mx = (ax + bx) / 2, my = (ay + by) / 2
+      d += ` L${f(mx - dx * w)} ${f(my - dy * w)}`
+      d += ` L${f(mx - dx * w + nx * h)} ${f(my - dy * w + ny * h)}`
+      d += ` A${f(r)} ${f(r)} 0 1 ${kind > 0 ? 1 : 0} ${f(mx + dx * w + nx * h)} ${f(my + dy * w + ny * h)}`
+      d += ` L${f(mx + dx * w)} ${f(my + dy * w)}`
+    }
+    d += ` L${bx} ${by}`
+  })
+  return d + 'Z'
+}
+
+const RED_PIECE = piecePath(0, 28, 100, [-1, 1, -1, -1])
+const BLUE_PIECE = piecePath(100, 28, 100, [1, 1, -1, -1])
+
+/** The Design Homes mark: an interlocking red and blue puzzle piece. */
+export function LogoMark({ className = 'h-9 w-auto' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden>
-      <path d="M6 22 24 7l18 15" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M10 24h12v6a3 3 0 1 0 0 6v6H10z" fill="#c8372d" />
-      <path d="M26 24h12v18H26v-6a3 3 0 1 1 0-6z" fill="#1f4e9c" />
+    <svg viewBox="0 0 228 128" className={className} aria-hidden>
+      <path d={BLUE_PIECE} fill="#1510a8" />
+      <path d={RED_PIECE} fill="#f20707" />
     </svg>
   )
 }
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link to="/" className={`flex items-center gap-3 ${light ? 'text-paper' : 'text-ink'}`}>
-      <LogoMark />
-      <span className="leading-none">
-        <span className="block font-display text-[1.35rem] font-medium tracking-tight">Design Homes</span>
-        <span className="block font-mono text-[0.58rem] uppercase tracking-[0.28em] opacity-70">& Constructions</span>
+    <Link to="/" aria-label="Design Homes, engineers and contractors" className={`flex items-center gap-3 ${light ? 'text-paper' : 'text-ink'}`}>
+      <span className={`shrink-0 ${light ? 'rounded-lg bg-white px-1.5 py-1 shadow-sm' : ''}`}>
+        <LogoMark className="block h-7 w-auto" />
+      </span>
+      <span className="leading-none" style={{ fontFamily: '"Josefin Sans", var(--font-sans)' }}>
+        <span className="block whitespace-nowrap text-[1.15rem] font-light uppercase tracking-[0.22em]">Design Homes</span>
+        <span className="mt-1 block whitespace-nowrap text-[0.6rem] font-light tracking-[0.18em] opacity-75">-engineers and contractors-</span>
       </span>
     </Link>
   )
