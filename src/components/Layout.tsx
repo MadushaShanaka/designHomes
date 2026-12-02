@@ -16,18 +16,25 @@ function Header() {
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [dark, setDark] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40)
+      // Over the cinematic (black) sections the bar turns into dark glass instead of paper.
+      const y = 40
+      setDark([...document.querySelectorAll('[data-dark]')].some((el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y }))
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [pathname])
   useEffect(() => setOpen(false), [pathname])
 
-  const solid = scrolled || open || pathname === '/quote'
+  const glass = dark && scrolled && !open
+  const solid = !glass && (scrolled || open || pathname === '/quote')
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? 'bg-paper/90 py-3 shadow-[0_1px_0_rgb(21_35_63/0.08)] backdrop-blur-md' : 'py-6'}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? 'bg-paper/90 py-3 shadow-[0_1px_0_rgb(21_35_63/0.08)] backdrop-blur-md' : glass ? 'bg-black/45 py-3 shadow-[0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-md' : 'py-6'}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-8">
         <Logo light={!solid} />
         <nav className="hidden items-center gap-1 lg:flex">

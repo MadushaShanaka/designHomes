@@ -1,11 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, BedDouble, MapPin, Plus, Quote, ShieldCheck, Star } from 'lucide-react'
-import { faqs, img, projects, properties, services, testimonials } from '../data/site'
+import { ArrowRight, BedDouble, MapPin, Plus, Quote, ShieldCheck, Star } from 'lucide-react'
+import { faqs, img, properties, services, testimonials } from '../data/site'
 import { Button, SectionHead, ServiceIcon, StatusPill, Tilt, useReveal } from '../components/ui'
 
 const PuzzleScene = lazy(() => import('../components/three/PuzzleScene'))
-import Hero3D from '../components/Hero3D'
+import CinematicHero from '../components/cinematic/CinematicHero'
+import { HomeMask, KeysGallery, StackPanels } from '../components/cinematic/Sections'
 
 function Marquee() {
   const areas = ['Nugegoda', 'Maharagama', 'Kottawa', 'Battaramulla', 'Rajagiriya', 'Pelawatte', 'Thalawathugoda', 'Piliyandala', 'Dehiwala', 'Homagama', 'Kesbewa', 'Pannipitiya']
@@ -70,56 +71,6 @@ function Services() {
             </Tilt>
           </div>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function FeaturedProjects() {
-  const featured = projects.filter((p) => p.featured)
-  return (
-    <section className="py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHead no="03" label="Selected work" title={<>Built, lived in, <em className="text-brick">loved.</em></>} />
-          <div className="reveal"><Button to="/projects" variant="ghost">View all projects</Button></div>
-        </div>
-        <div className="mt-14 grid gap-5 md:grid-cols-12">
-          {featured.map((p, i) => (
-            <div key={p.slug} className={`reveal ${i === 0 ? 'md:col-span-7 md:row-span-2' : 'md:col-span-5'}`} style={{ transitionDelay: `${i * 100}ms` }}>
-              <Tilt className="h-full rounded-[1.75rem]">
-                <Link to={`/projects/${p.slug}`} className="group relative block h-full overflow-hidden rounded-[1.75rem] shadow-xl shadow-ink/10">
-                  <img src={p.cover} alt={p.title} className={`w-full object-cover transition duration-700 group-hover:scale-105 ${i === 0 ? 'h-[420px] md:h-full md:min-h-[620px]' : 'h-[300px]'}`} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
-                </Link>
-                <div className="pop-z-sm pointer-events-none absolute left-5 top-5 rounded-full bg-paper/90 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-ink">{p.category} · {p.year}</div>
-                <div className="pop-z pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-paper">
-                  <div>
-                    <h3 className="font-display text-2xl drop-shadow-lg md:text-3xl">{p.title}</h3>
-                    <p className="mt-1 flex items-center gap-1.5 text-sm text-paper/75"><MapPin className="h-3.5 w-3.5" />{p.location} · {p.area}</p>
-                  </div>
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper text-ink shadow-lg"><ArrowUpRight className="h-5 w-5" /></span>
-                </div>
-              </Tilt>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Stats() {
-  const stats = [['120+', 'Homes completed'], ['12', 'Years building'], ['15', 'Architects & engineers'], ['98%', 'Projects on schedule']]
-  return (
-    <section className="border-y border-line bg-paper-2">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 md:grid-cols-4">
-        {stats.map(([n, l], i) => (
-          <div key={l} className={`reveal px-5 py-12 md:px-8 ${i ? 'border-l border-line' : ''} ${i === 2 ? 'max-md:border-l-0 max-md:border-t' : ''} ${i === 3 ? 'max-md:border-t' : ''}`}>
-            <div className="font-display text-5xl tracking-tight text-ink md:text-6xl">{n}</div>
-            <div className="mt-2 font-mono text-xs uppercase tracking-[0.16em] text-muted">{l}</div>
-          </div>
-        ))}
       </div>
     </section>
   )
@@ -265,11 +216,12 @@ export default function Home() {
   const ref = useReveal()
   return (
     <div ref={ref}>
-      <Hero3D />
+      <CinematicHero />
+      <HomeMask />
+      <KeysGallery />
+      <StackPanels />
       <Marquee />
       <Services />
-      <FeaturedProjects />
-      <Stats />
       <ForSale />
       <Testimonials />
       <Faq />
