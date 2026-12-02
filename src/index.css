@@ -8,6 +8,7 @@
   --color-brick: #c8372d;
   --color-brick-2: #a92b22;
   --color-blueprint: #1f4e9c;
+  --color-royal: #1510a8; /* the blue of the logo */
   --color-sand: #d9c9ad;
   --color-muted: #5d6679;
   --color-line: #d8cfbf;
@@ -103,5 +104,9 @@ body {
   .reveal { opacity: 1; transform: none; }
 }
 
+/* Testimonial carousel progress */
+@keyframes dot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
 /* Cinematic home sections */
 .cine-title em { font-style: italic; font-weight: 300; }
+.cine-cap { text-shadow: 0 2px 30px rgb(0 0 0 / .45), 0 1px 3px rgb(0 0 0 / .3); }

@@ -20,8 +20,8 @@ export default function Properties() {
       <PageHero
         no="04"
         label="Properties for sale"
-        title={<>Houses, villas & land, <em className="text-sand">title-checked.</em></>}
-        intro="Every listing is built or verified by our team, with clear deeds, approvals and honest pricing."
+        title={<>Premium homes in <em className="text-sand">prime locations.</em></>}
+        intro="Fully developed premium houses, built by our own team and released in limited numbers, with clear deeds, approvals and transparent pricing."
         image={img('1512917774080-9991f1c4c750', 1800)}
       />
       <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">

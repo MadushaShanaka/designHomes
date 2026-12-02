@@ -33,8 +33,8 @@ function piecePath(x: number, y: number, s: number, edges: Edges) {
   return d + 'Z'
 }
 
-const RED_PIECE = piecePath(0, 28, 100, [-1, 1, -1, -1])
-const BLUE_PIECE = piecePath(100, 28, 100, [1, 1, -1, -1])
+export const RED_PIECE = piecePath(0, 28, 100, [-1, 1, -1, -1])
+export const BLUE_PIECE = piecePath(100, 28, 100, [1, 1, -1, -1])
 
 /** The Design Homes mark: an interlocking red and blue puzzle piece. */
 export function LogoMark({ className = 'h-9 w-auto' }: { className?: string }) {

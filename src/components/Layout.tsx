@@ -90,7 +90,7 @@ function Footer() {
           <div className="md:col-span-4">
             <Logo light />
             <p className="mt-6 max-w-sm text-paper/60">
-              Design, construction, renovation and real estate from one Nugegoda team. Architects and builders working side by side since 2012.
+              Premium homes, engineered to perfection. Premium houses in prime locations, plus design, construction and renovation from one Colombo team.
             </p>
             <div className="mt-6 flex gap-3">
               <a href={site.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-paper/20 transition hover:bg-paper hover:text-ink"><FacebookIcon /></a>
@@ -116,7 +116,7 @@ function Footer() {
           <div className="md:col-span-3">
             <h4 className="font-mono text-xs uppercase tracking-[0.2em] text-sand">Visit / Call</h4>
             <ul className="mt-5 space-y-4 text-paper/70">
-              <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brick" />{site.address}</li>
+              <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brick" /><a href={site.mapLink} target="_blank" rel="noreferrer" className="transition hover:text-paper">{site.address}</a></li>
               <li className="flex gap-3"><MapIcon className="mt-0.5 h-4 w-4 shrink-0 text-brick" />Serving {site.serving}</li>
               <li className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-brick" /><a href={site.phoneHref}>{site.phone}</a></li>
               <li className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-brick" /><a href={`mailto:${site.email}`} className="min-w-0 [overflow-wrap:anywhere]">{site.email}</a></li>

@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react'
-import { img, services } from '../data/site'
-import { Button, PageHero, ServiceIcon, Tilt, useReveal } from '../components/ui'
+import { digital, features, img, services, stages } from '../data/site'
+import { Button, PageHero, SectionHead, ServiceIcon, Tilt, useReveal } from '../components/ui'
 import { QuoteCta } from './Home'
 
 export default function Services() {
@@ -58,7 +58,64 @@ export default function Services() {
           </section>
         ))}
       </div>
+      <Delivery />
       <QuoteCta />
     </div>
+  )
+}
+
+/** How every project is delivered: stage gates, cost control, options and updates. */
+function Delivery() {
+  return (
+    <>
+      <section className="relative overflow-hidden bg-ink py-24 text-paper md:py-32">
+        <div className="blueprint-grid-dark absolute inset-0" />
+        <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+          <SectionHead no="A" light label="How we deliver" title={<>Eleven stage gates. <em className="text-sand">No shortcuts.</em></>} intro="Every project passes the same gates, in order, and none starts until the last is signed off." />
+          <ol className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] bg-paper/10 sm:grid-cols-2 lg:grid-cols-4">
+            {stages.map(([t, d], i) => (
+              <li key={t} className="reveal bg-ink p-6" style={{ transitionDelay: `${(i % 4) * 60}ms` }}>
+                <div className="font-mono text-xs text-sand">{String(i + 1).padStart(2, '0')}</div>
+                <div className="mt-3 font-display text-2xl">{t}</div>
+                <p className="mt-2 text-sm leading-relaxed text-paper/60">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-2">
+        <div>
+          <SectionHead no="B" label="Cost control" title={<>Led by a <em className="text-brick">quantity surveyor.</em></>} />
+          <ul className="reveal mt-8 space-y-5">
+            {[
+              ['Accurate BOQs', 'An itemised Bill of Quantities before any work begins.'],
+              ['Transparent costing', 'You see exactly what every part of your home costs.'],
+              ['Milestone billing', 'Advance and stage payments tied to clear, visible milestones.'],
+              ['Approved variations only', 'No additional work starts until you have approved its price in writing.'],
+            ].map(([t, d]) => (
+              <li key={t} className="flex gap-4">
+                <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-paper"><Check className="h-3.5 w-3.5" /></span>
+                <span><b className="block text-lg">{t}</b><span className="text-muted">{d}</span></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <SectionHead no="C" label="Built in" title={<>Ready for the <em className="text-brick">way you’ll live.</em></>} />
+          <div className="reveal mt-8 flex flex-wrap gap-2.5">
+            {features.map((f) => <span key={f} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium">{f}</span>)}
+          </div>
+          <div className="reveal mt-10 grid gap-6 sm:grid-cols-2">
+            {digital.map(([t, d]) => (
+              <div key={t} className="rounded-2xl bg-paper-2 p-5">
+                <div className="font-semibold">{t}</div>
+                <p className="mt-1.5 text-sm text-muted">{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

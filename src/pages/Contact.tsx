@@ -26,7 +26,7 @@ export default function Contact() {
 
   return (
     <div ref={ref}>
-      <PageHero no="06" label="Contact" title={<>Come for tea, <em className="text-sand">leave with a plan.</em></>} intro="Visit our Nugegoda office, call, or send a message. A real person from our team will get back to you." image={img('1600607687939-ce8a6c25118c', 1800)} />
+      <PageHero no="06" label="Contact" title={<>Come for tea, <em className="text-sand">leave with a plan.</em></>} intro="Visit our Battaramulla office, call, or send a message. A real person from our team will get back to you." image={img('1600607687939-ce8a6c25118c', 1800)} />
 
       <section className="relative z-10 mx-auto -mt-12 max-w-7xl px-5 md:px-8">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -79,7 +79,7 @@ export default function Contact() {
             <iframe title="Office location" src={site.mapEmbed} className="h-80 w-full grayscale-[40%]" loading="lazy" />
           </div>
           <div className="rounded-[1.75rem] bg-ink p-7 text-paper">
-            <div className="flex gap-4"><MapPin className="h-5 w-5 shrink-0 text-sand" /><div><div className="font-semibold">Head office</div><div className="text-paper/70">{site.address}</div><div className="mt-1 text-sm text-sand">Serving {site.serving}</div></div></div>
+            <div className="flex gap-4"><MapPin className="h-5 w-5 shrink-0 text-sand" /><div><div className="font-semibold">Head office</div><div className="text-paper/70">{site.address}</div><a href={site.mapLink} target="_blank" rel="noreferrer" className="mt-1 inline-block text-sm font-semibold text-paper underline-offset-4 hover:underline">Get directions ↗</a><div className="mt-1 text-sm text-sand">Serving {site.serving}</div></div></div>
             <div className="mt-5 flex gap-4"><Clock className="h-5 w-5 shrink-0 text-sand" /><div><div className="font-semibold">Opening hours</div><div className="text-paper/70">{site.hours}<br />Sunday by appointment</div></div></div>
           </div>
         </div>

@@ -1,13 +1,13 @@
-import { Award, ClipboardCheck, HandCoins, HardHat, Leaf, Sparkles, Users } from 'lucide-react'
-import { img, team } from '../data/site'
+import { Award, ClipboardCheck, HandCoins, HardHat, Leaf, Sparkles } from 'lucide-react'
+import { brand, img, partners, team, yearsBuilding } from '../data/site'
 import { LogoMark, PageHero, SectionHead, Tilt, useReveal } from '../components/ui'
 import { QuoteCta } from './Home'
 
 const values = [
-  { icon: Users, t: 'One team, start to finish', d: 'Architects, engineers and builders work under one roof, so nothing gets lost between design and site.' },
-  { icon: HandCoins, t: 'Honest, itemised pricing', d: 'Detailed BOQs and stage payments. You always know what you’re paying for.' },
-  { icon: ClipboardCheck, t: 'Every step, checked off', d: 'Every stage follows our Building Check List, so no step is ever missed, from the first footing to the final finish.' },
-  { icon: Leaf, t: 'Built for our climate', d: 'Cross-ventilation, deep eaves and shaded glazing for cooler homes and lower bills.' },
+  { icon: Award, t: 'Prime location', d: 'Every home we develop starts with land chosen for prestige, access, neighbourhood and resale value.' },
+  { icon: Sparkles, t: 'Premium quality', d: 'Architect-led design, approved materials and a dedicated finishing supervisor on every site.' },
+  { icon: HandCoins, t: 'Strong resale appeal', d: 'Homes designed and built as long-term assets, with disciplined, QS-led cost control.' },
+  { icon: ClipboardCheck, t: 'Peace of mind', d: 'Stage gates, quality checklists, milestone billing and full handover documentation.' },
 ]
 
 const timeline = [
@@ -22,14 +22,14 @@ export default function About() {
   const ref = useReveal()
   return (
     <div ref={ref}>
-      <PageHero no="05" label="About us" title={<>We don’t just build houses. We put <em className="text-sand">lives in place.</em></>} intro="Design Homes & Constructions is a Nugegoda-based design-and-build company bringing architecture, construction and real estate together under one roof." image={img('1503387762-592deb58ef4e', 1800)} />
+      <PageHero no="05" label="About us" title={<>We don’t just build houses. We create <em className="text-sand">premium assets.</em></>} intro="Design Homes is a Sri Lankan premium housing developer. We select prime locations, build premium-quality homes and sell them to discerning buyers, and we bring the same standard to clients who already own land." image={img('1503387762-592deb58ef4e', 1800)} />
 
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 md:px-8 lg:grid-cols-2">
         <Tilt max={5} className="reveal rounded-[1.75rem]" glare={false}>
           <img src={img('1504307651254-35680f356dfd', 1100)} alt="Our team on site" className="aspect-[4/5] w-full rounded-[1.75rem] object-cover" />
           <img src={img('1600210492486-724fe5c67fb0', 700)} alt="Finished interior" className="pop-z absolute -bottom-10 -right-4 hidden aspect-square w-56 rounded-[1.5rem] border-8 border-paper object-cover shadow-2xl md:block" />
           <div className="pop-z absolute -left-4 top-10 rounded-2xl bg-brick p-5 text-white shadow-2xl">
-            <div className="font-display text-5xl">12+</div>
+            <div className="font-display text-5xl">{yearsBuilding()}</div>
             <div className="font-mono text-[0.65rem] uppercase tracking-widest">years building</div>
           </div>
         </Tilt>
@@ -37,7 +37,8 @@ export default function About() {
           <SectionHead no="A" label="Our story" title={<>Started with a toolbox. Grew with <em className="text-brick">trust.</em></>} />
           <div className="reveal mt-6 space-y-4 text-lg leading-relaxed text-muted">
             <p>We began as a small renovation crew in Nugegoda. Clients kept asking us to design the next extension, then the next house, so we brought architects into the team.</p>
-            <p>Today we design and build homes on clients’ land, develop and sell our own houses and luxury residences, sell verified land and manage projects for people who already have a contractor.</p>
+            <p>Today we develop and sell premium houses in selected high-demand locations, design and build homes on clients’ land, renovate, sell verified land and manage projects for people who already have a contractor.</p>
+            <p>Our quantity-surveying roots are our advantage: accurate BOQs, transparent costing and disciplined budget control on every project.</p>
             <p className="flex items-start gap-4 text-ink"><LogoMark className="mt-1.5 h-7 w-auto shrink-0" /><span>Like the puzzle pieces in our logo, we believe a great home happens when every piece fits: design, budget, engineering and the people who live there.</span></p>
           </div>
         </div>
@@ -46,7 +47,7 @@ export default function About() {
       <section className="relative overflow-hidden bg-ink py-24 text-paper md:py-32">
         <div className="blueprint-grid-dark absolute inset-0" />
         <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHead no="B" light label="What we stand for" title={<>Four promises on <em className="text-sand">every site.</em></>} />
+          <SectionHead no="B" light label="What we stand for" title={<>Four promises on <em className="text-sand">every home.</em></>} />
           <div className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] bg-paper/10 md:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <div key={v.t} className="reveal bg-ink p-8">
@@ -59,8 +60,25 @@ export default function About() {
         </div>
       </section>
 
+      <section className="border-b border-line py-20 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-2">
+          <div>
+            <SectionHead no="C" label="How we work" title={<><span className="text-royal">A culture built on</span> <em className="text-brick">seven words.</em></>} intro="We are not just building houses. We are creating premium assets, lifestyle value and peace of mind." />
+            <div className="reveal mt-8 flex flex-wrap gap-2.5">
+              {brand.culture.map((c) => <span key={c} className="rounded-full border border-royal/30 bg-white px-4 py-2 text-sm font-semibold text-royal">{c}</span>)}
+            </div>
+          </div>
+          <div>
+            <SectionHead no="D" label="Partner network" title={<><span className="text-royal">The specialists</span> <em className="text-brick">behind every home.</em></>} />
+            <div className="reveal mt-8 flex flex-wrap gap-2.5">
+              {partners.map((p) => <span key={p} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium">{p}</span>)}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-        <SectionHead no="C" label="Our team" title={<>The architects and engineers <em className="text-brick">behind your home.</em></>} />
+        <SectionHead no="E" label="Our team" title={<>The architects and engineers <em className="text-brick">behind your home.</em></>} />
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((m, i) => (
             <div key={m.name} className="reveal group" style={{ transitionDelay: `${i * 80}ms` }}>
@@ -78,7 +96,7 @@ export default function About() {
 
       <section className="border-y border-line bg-paper-2 py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-4"><SectionHead no="D" label="Milestones" title={<>Built <em className="text-brick">step by step.</em></>} /></div>
+          <div className="lg:col-span-4"><SectionHead no="F" label="Milestones" title={<>Built <em className="text-brick">step by step.</em></>} /></div>
           <ol className="relative lg:col-span-8">
             <span className="absolute bottom-2 left-[3.25rem] top-2 w-px bg-line" />
             {timeline.map(([y, t]) => (

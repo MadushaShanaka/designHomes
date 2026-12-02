@@ -1,8 +1,43 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { img, projects } from '../../data/site'
+import { img, projects, yearsBuilding, yearsInWords } from '../../data/site'
+import { BLUE_PIECE, RED_PIECE } from '../ui'
 import { prefersReducedMotion, smooth, useScrollProgress, villaShot, win } from './useScrollProgress'
+
+const LogoMark3D = lazy(() => import('../three/LogoMark3D'))
+
+function webglOK() {
+  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { return false }
+}
+
+/** True while the element is on (or near) the screen, so its WebGL canvas only exists when needed. */
+function useNearView(ref: React.RefObject<HTMLElement | null>) {
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: '50% 0px' })
+    if (ref.current) io.observe(ref.current)
+    return () => io.disconnect()
+  }, [ref])
+  return near
+}
+
+/** Flat fallback: the mark as a clip-path window (no WebGL, or while the 3D version loads). */
+function LogoMask2D({ shot }: { shot: string }) {
+  return (
+    <svg viewBox="-2 -2 232 132" className="block h-auto w-full" role="img" aria-label="Design Homes">
+      <defs>
+        <clipPath id="dh-mark">
+          <path d={BLUE_PIECE} />
+          <path d={RED_PIECE} />
+        </clipPath>
+      </defs>
+      <image href={shot} x="-2" y="-2" width="232" height="132" preserveAspectRatio="xMidYMid slice" clipPath="url(#dh-mark)" />
+      <path d={BLUE_PIECE} fill="#1510a8" fillOpacity="0.18" stroke="#3b36ff" strokeWidth="0.8" vectorEffect="non-scaling-stroke" />
+      <path d={RED_PIECE} fill="#f20707" fillOpacity="0.18" stroke="#ff3b3b" strokeWidth="0.8" vectorEffect="non-scaling-stroke" />
+    </svg>
+  )
+}
 
 /** The finished-villa frame from the hero, with a photo fallback until it has been captured. */
 function useVillaShot(fallback = img('1613490493576-7fde63acd811', 2000)) {
@@ -11,24 +46,30 @@ function useVillaShot(fallback = img('1613490493576-7fde63acd811', 2000)) {
   return s
 }
 
-/* ---------------- HOME: giant letters used as a window onto the house ---------------- */
+/* ---------------- The Design Homes mark used as a window onto the house ---------------- */
 export function HomeMask() {
   const section = useRef<HTMLElement>(null)
   const word = useRef<HTMLDivElement>(null)
+  const mark = useRef<HTMLDivElement>(null)
   const top = useRef<HTMLDivElement>(null)
   const sub = useRef<HTMLDivElement>(null)
   const full = useRef<HTMLDivElement>(null)
   const shot = useVillaShot()
   const [reduced] = useState(prefersReducedMotion)
+  const [gl] = useState(webglOK)
+  const near = useNearView(section)
+  const progress = useRef(0)
 
   useScrollProgress(section, (raw) => {
     const p = reduced ? 0.6 : raw
+    progress.current = p
     const zoom = smooth(win(p, 0, 0.55))
     if (word.current) {
-      word.current.style.transform = `scale(${3.2 - 2.2 * zoom})`
-      word.current.style.backgroundPosition = `${50 + (1 - zoom) * 8}% ${50 - (1 - zoom) * 10}%`
+      // The 3D mark animates itself; the flat fallback keeps the zoom-in.
+      word.current.style.transform = gl ? 'none' : `scale(${3.4 - 2.4 * zoom})`
       word.current.style.opacity = String(1 - smooth(win(p, 0.8, 0.95)))
     }
+    if (mark.current) mark.current.style.opacity = String(smooth(win(p, 0.4, 0.6)) * (1 - win(p, 0.78, 0.88)))
     if (top.current) top.current.style.opacity = String(smooth(win(p, 0.35, 0.55)) * (1 - win(p, 0.78, 0.88)))
     if (sub.current) {
       const o = smooth(win(p, 0.5, 0.66)) * (1 - win(p, 0.78, 0.88))
@@ -50,15 +91,20 @@ export function HomeMask() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
         </div>
         <div ref={top} className="relative font-mono text-[0.68rem] uppercase tracking-[0.35em] text-white/70 opacity-0">Built · Finished · Handed over</div>
-        <div
-          ref={word}
-          aria-label="Home"
-          className="relative my-4 select-none bg-cover bg-center bg-clip-text text-center font-sans text-[31vw] font-extrabold leading-[0.82] tracking-[-0.05em] text-transparent will-change-transform [-webkit-background-clip:text]"
-          style={{ backgroundImage: `url(${shot})` }}
-        >
-          HOME
+        {gl ? (
+          <div ref={word} role="img" aria-label="Design Homes" className="relative -my-4 aspect-[16/10]" style={{ width: 'min(96vw, calc(66svh * 1.6))' }}>
+            {near && <Suspense fallback={null}><LogoMark3D progress={progress} shot={shot} /></Suspense>}
+          </div>
+        ) : (
+          <div ref={word} className="relative my-6 will-change-transform" style={{ width: 'min(84vw, calc(56svh * 228 / 128))' }}>
+            <LogoMask2D shot={shot} />
+          </div>
+        )}
+        <div ref={mark} className="relative text-center uppercase opacity-0" style={{ fontFamily: '"Josefin Sans", var(--font-sans)' }}>
+          <div className="text-2xl font-light tracking-[0.35em] md:text-4xl">Design Homes</div>
+          <div className="mt-2 text-[0.65rem] font-light normal-case tracking-[0.25em] text-white/60 md:text-xs">-engineers and contractors-</div>
         </div>
-        <div ref={sub} className="relative font-display text-2xl italic text-white/85 opacity-0 md:text-3xl">…and then it’s yours.</div>
+        <div ref={sub} className="relative mt-6 font-display text-2xl italic text-white/85 opacity-0 md:text-3xl">…and then it’s yours.</div>
       </div>
     </section>
   )
@@ -155,14 +201,14 @@ const intents = [
 
 export function StackPanels() {
   const shot = useVillaShot()
-  const stats = [['120+', 'Homes completed'], ['12', 'Years building'], ['15', 'Architects & engineers'], ['98%', 'Projects on schedule']]
+  const stats = [['120+', 'Homes completed'], [String(yearsBuilding()), 'Years building'], ['15', 'Architects & engineers'], ['98%', 'Projects on schedule']]
   return (
     <div data-dark className="relative bg-black">
       <section className="sticky top-0 flex h-[100svh] items-center overflow-hidden text-white">
         <img src={img('1600596542815-ffad4c1539a9', 2000)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-35" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/80" />
         <div className="relative mx-auto w-full max-w-7xl px-5 md:px-8">
-          <h2 className="cine-title max-w-3xl font-display text-5xl font-light leading-[0.95] tracking-tight md:text-7xl">Twelve years.<br /><em>One standard.</em></h2>
+          <h2 className="cine-title max-w-3xl font-display text-5xl font-light leading-[0.95] tracking-tight md:text-7xl">{yearsInWords()} years.<br /><em>One standard.</em></h2>
           <div className="mt-14 grid grid-cols-2 gap-y-10 border-t border-white/20 pt-10 md:grid-cols-4">
             {stats.map(([n, l]) => (
               <div key={l}>

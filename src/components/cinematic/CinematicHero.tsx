@@ -1,7 +1,7 @@
 import { lazy, Suspense, useRef, useState } from 'react'
 import { ArrowUpRight, Mouse } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { img } from '../../data/site'
+import { img, site } from '../../data/site'
 import { prefersReducedMotion, smooth, useScrollProgress, win } from './useScrollProgress'
 
 const CoastVilla = lazy(() => import('../three/CoastVilla'))
@@ -14,7 +14,7 @@ function webglOK() {
 type Caption = { at: [number, number]; eyebrow: string; title: React.ReactNode; body: string; align?: 'left' | 'right'; cta?: boolean }
 const captions: Caption[] = [
   {
-    at: [-1, 0.11], eyebrow: 'Design Homes · Since 2012',
+    at: [-1, 0.11], eyebrow: `Design Homes · Since ${site.founded}`,
     title: <>Every home<br /><em>starts on paper.</em></>,
     body: 'Each house we build is drawn around its land, its light and the people who will live in it, before a single stone is moved.',
   },
@@ -52,6 +52,7 @@ export default function CinematicHero() {
   const [reduced] = useState(prefersReducedMotion)
   const [gl] = useState(webglOK)
   const [wide] = useState(() => window.innerWidth >= 1024)
+  const [ready, setReady] = useState(false)
 
   useScrollProgress(section, (raw) => {
     const p = reduced ? 1 : raw
@@ -74,9 +75,15 @@ export default function CinematicHero() {
     <section ref={section} data-dark className={`relative bg-black ${reduced ? 'h-[100svh]' : 'h-[700svh]'}`}>
       <div className="sticky top-0 h-[100svh] overflow-hidden text-white">
         {gl ? (
-          <Suspense fallback={<div className="absolute inset-0 grid place-items-center bg-[#0f3a9a] font-mono text-xs uppercase tracking-[0.3em] text-white/60">Drafting plans…</div>}>
-            <div className="absolute inset-0"><CoastVilla progress={progress} shift={wide ? 4.2 : 0} /></div>
-          </Suspense>
+          <>
+            <Suspense fallback={null}>
+              <div className="absolute inset-0"><CoastVilla progress={progress} shift={wide ? 4.2 : 0} onReady={() => setReady(true)} /></div>
+            </Suspense>
+            {/* Blueprint-blue cover until the 3D scene has drawn its first frames */}
+            <div className={`blueprint-grid-dark pointer-events-none absolute inset-0 grid place-items-center bg-[#0f3a9a] font-mono text-xs uppercase tracking-[0.3em] text-white/60 transition-opacity duration-1000 ${ready ? 'opacity-0' : 'opacity-100'}`}>
+              <span className={ready ? '' : 'animate-pulse'}>Drafting plans…</span>
+            </div>
+          </>
         ) : (
           <img src={img('1613490493576-7fde63acd811', 2000)} alt="" className="absolute inset-0 h-full w-full object-cover" />
         )}
@@ -93,7 +100,7 @@ export default function CinematicHero() {
             className={`absolute inset-0 mx-auto flex max-w-7xl flex-col justify-end px-5 pb-28 pt-28 will-change-transform md:justify-center md:px-8 md:pb-0 ${c.align === 'right' ? 'md:items-end md:text-right' : ''}`}
             style={{ opacity: i === 0 ? 1 : 0, visibility: i === 0 ? 'visible' : 'hidden' }}
           >
-            <div className="max-w-xl">
+            <div className="cine-cap max-w-xl">
               <div className="font-mono text-[0.68rem] uppercase tracking-[0.28em] text-white/70">{c.eyebrow}</div>
               <h2 className="cine-title mt-5 font-display text-[3rem] font-light leading-[0.95] tracking-tight sm:text-7xl md:text-[5.6rem]">{c.title}</h2>
               <p className={`mt-6 max-w-md text-base leading-relaxed text-white/75 md:text-lg ${c.align === 'right' ? 'md:ml-auto' : ''}`}>{c.body}</p>

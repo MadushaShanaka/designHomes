@@ -7,18 +7,28 @@ export const img = (id: string, w = 1200) =>
 export const site = {
   name: 'Design Homes',
   fullName: 'Design Homes & Constructions',
-  tagline: 'Every piece, in its place.',
+  founded: 2012,
+  tagline: 'Premium Homes. Engineered to Perfection.',
   phone: '071 320 8611',
   phoneHref: 'tel:+94713208611',
   whatsapp: 'https://wa.me/94713208611',
   email: 'designhomesconstruction@gmail.com',
-  address: '194/1, Stanly Thilakarathne Mw, Nugegoda 10250, Sri Lanka',
-  serving: 'Nugegoda, Sri Lanka',
-  hours: 'Mon – Sat, 8.30am – 6.00pm',
+  address: '41/A, Sinhapura, Pelawatta, Battaramulla, Sri Lanka',
+  serving: 'Colombo, Sri Lanka',
+  hours: 'Mon – Sat, 8.30am – 5.00pm',
   facebook: 'https://www.facebook.com/designhomes.lk',
   mapEmbed:
-    'https://www.google.com/maps?q=194%2F1+Stanly+Thilakarathne+Mawatha,+Nugegoda+10250,+Sri+Lanka&output=embed',
+    'https://www.google.com/maps?q=6.892720,79.924348&z=17&output=embed',
+  /** Link for directions, as shared from Google Maps. */
+  mapLink: 'https://maps.app.goo.gl/jQGSPYG1M9GApH6T9',
 }
+
+/** Full years in business, so the figure stays correct without editing. */
+export const yearsBuilding = () => new Date().getFullYear() - site.founded
+
+const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
+/** e.g. 14 → "Fourteen" (falls back to digits above twenty). */
+export const yearsInWords = () => { const n = yearsBuilding(); const w = numberWords[n]; return w ? w[0].toUpperCase() + w.slice(1) : String(n) }
 
 export type Service = {
   slug: string
@@ -31,30 +41,27 @@ export type Service = {
   icon: 'home' | 'gem' | 'hammer' | 'wrench' | 'clipboard' | 'ruler' | 'map'
 }
 
+/** Brand positioning, from the 2026–27 brand plan. */
+export const brand = {
+  promise: ['Prime location', 'Premium quality', 'Strong resale appeal', 'Peace of mind'],
+  formula: ['Premium Location', 'Premium Quality', 'Cost Control', 'Buyer Confidence', 'Peace of Mind'],
+  culture: ['Quality', 'Honesty', 'Speed', 'Cleanliness', 'Respect', 'Accountability', 'Client care'],
+}
+
 export const services: Service[] = [
   {
-    slug: 'house-sales',
-    no: '01',
-    title: 'House Sales',
-    short: 'Ready-to-move homes in sought-after Colombo suburbs.',
-    body: 'Browse completed, quality-checked homes built by our own team. Every house comes with clear title, structural warranty and a transparent price.',
-    points: ['Clear deeds & approvals', 'Bank loan assistance', 'Site visits any day'],
-    image: img('1605276374104-dee2a0ed3cd6'),
-    icon: 'home',
-  },
-  {
     slug: 'luxury-homes',
-    no: '02',
+    no: '01',
     title: 'Luxury House Selling',
     short: 'Architect-designed residences with premium finishes.',
-    body: 'Signature homes with pools, double-height living spaces and imported finishes, for buyers who want something exceptional.',
+    body: 'Architect-designed homes with pools, double-height living spaces and imported finishes, for buyers who want something exceptional.',
     points: ['Private viewings', 'Premium materials', 'Smart-home ready'],
     image: img('1613490493576-7fde63acd811'),
     icon: 'gem',
   },
   {
     slug: 'new-construction',
-    no: '03',
+    no: '02',
     title: 'Build on Your Land',
     short: 'From empty plot to finished home, end to end.',
     body: 'Own a plot? We handle the soil test, design, approvals, construction and handover, with one contract and one team accountable for all of it.',
@@ -64,7 +71,7 @@ export const services: Service[] = [
   },
   {
     slug: 'renovation',
-    no: '04',
+    no: '03',
     title: 'Maintenance & Renovation',
     short: 'Repairs, extensions and makeovers across Colombo.',
     body: 'Leaks, cracks, new kitchens, extra floors or a full makeover. Our Colombo-area crews keep homes in shape with minimal disruption.',
@@ -74,7 +81,7 @@ export const services: Service[] = [
   },
   {
     slug: 'project-management',
-    no: '05',
+    no: '04',
     title: 'Project Management & Consultation',
     short: 'Independent oversight that keeps budgets honest.',
     body: 'Expert quantity surveying, engineering and architecture advice, with a clear cost estimate before work begins and tight control of every expense once building starts. Already have a contractor? We’ll be your eyes on site.',
@@ -84,8 +91,8 @@ export const services: Service[] = [
   },
   {
     slug: 'architects',
-    no: '06',
-    title: 'In-House Architects',
+    no: '05',
+    title: 'In-House Architects and Quantity Surveying',
     short: 'Design and construction under one roof.',
     body: 'Our chartered architects design homes that are beautiful, buildable and on budget, because they work side by side with the people who build them.',
     points: ['3D walkthroughs', 'Tropical, climate-smart design', 'Approval drawings'],
@@ -94,7 +101,7 @@ export const services: Service[] = [
   },
   {
     slug: 'real-estate',
-    no: '07',
+    no: '06',
     title: 'Real Estate & Land Sales',
     short: 'Verified bare land and plots ready to build on.',
     body: 'Carefully selected plots with clear titles, road access and utilities, which we can also design and build on for you. Share your exact requirements and preferred location with us, and we’ll find the plot that fits.',
@@ -103,6 +110,42 @@ export const services: Service[] = [
     icon: 'map',
   },
 ]
+
+/** Development stage gates every project passes through. */
+export const stages = [
+  ['Land selection', 'Location prestige, road access, neighbourhood and resale value.'],
+  ['Feasibility', 'Land, construction and finance costs against selling price.'],
+  ['Design', 'Architect-led design, 3D walkthroughs and specification.'],
+  ['Approvals', 'Local-authority drawings and submissions.'],
+  ['Costing', 'Itemised BOQ and a fixed budget before work begins.'],
+  ['Construction', 'Daily site diaries, weekly reviews and quality checklists.'],
+  ['Finishing', 'Material approvals and a dedicated finishing supervisor.'],
+  ['Staging', 'Interiors staged and photographed like a finished home.'],
+  ['Marketing', 'Premium photography, video and a location story.'],
+  ['Sale', 'Transparent pricing, legal and bank-finance coordination.'],
+  ['Handover', 'Keys, documents, warranty and defect-liability follow-up.'],
+] as const
+
+/** Who our homes are built for. */
+export const buyers = [
+  ['Professionals & senior executives', 'A home that matches where your career is going, in a location that saves you time.'],
+  ['Entrepreneurs & investors', 'A prime-location asset with strong resale appeal, built with disciplined cost control.'],
+  ['Expatriate Sri Lankans', 'Buy or build from abroad with 3D walkthroughs, drone progress videos and WhatsApp updates.'],
+  ['High-net-worth families', 'Premium design, finishing quality and peace of mind for the next generation.'],
+] as const
+
+/** Options offered on every home. */
+export const features = ['Smart-home systems', 'Energy-efficient design', 'Solar-ready roofs', 'Rainwater harvesting', 'Security systems', 'Modern lighting design']
+
+/** How buyers and clients follow their home. */
+export const digital = [
+  ['3D walkthroughs', 'Walk through your home before a single brick is laid.'],
+  ['Drone progress videos', 'Regular aerial footage of your site, wherever you are in the world.'],
+  ['WhatsApp updates', 'Progress photos, decisions and milestones, straight to your phone.'],
+] as const
+
+/** Specialist partners behind every project. */
+export const partners = ['Architects', 'Structural engineers', 'MEP consultants', 'Interior designers', 'Landscapers', 'Smart-home suppliers', 'Valuers', 'Real estate agents', 'Lawyers', 'Specialist subcontractors']
 
 export type Project = {
   slug: string
@@ -287,9 +330,10 @@ export const team = [
 ]
 
 export const faqs = [
-  { q: 'Can you build on land I already own?', a: 'Yes. Building on the client’s own land is one of our core services. We start with a free site visit, then prepare the design, BOQ and approvals before construction.' },
-  { q: 'How is the construction cost calculated?', a: 'After the design is agreed we give you an itemised Bill of Quantities (BOQ). Payments are tied to completed stages, so you only pay for work that is done.' },
-  { q: 'Do you help with approvals and bank loans?', a: 'We prepare approval drawings and handle submissions to the local authority, and we provide the documents banks need for housing loans.' },
-  { q: 'Which areas do you cover for renovation?', a: 'Maintenance and renovation crews cover Colombo and its suburbs, including Nugegoda, Maharagama, Kottawa, Battaramulla, Rajagiriya and Dehiwala.' },
-  { q: 'How long does a typical house take?', a: 'A standard 2,000–2,500 sq.ft two-storey home usually takes 8–11 months from groundbreaking, depending on design and finishes.' },
+  { q: 'Do you sell homes you build yourselves?', a: 'Yes. We select prime plots, design and build premium homes on them, and sell them finished, with clear title and full handover documents. You can view each home in 3D before it is complete.' },
+  { q: 'Can you build on land I already own?', a: 'Yes. Building on the client’s own land is one of our core services. We start with a site visit, then prepare the design, BOQ and approvals before construction begins.' },
+  { q: 'How is the cost controlled?', a: 'Our quantity surveyors prepare an itemised Bill of Quantities (BOQ) before work starts. Payments follow clear project milestones, and any additional work is priced and approved by you in writing before it begins.' },
+  { q: 'I live abroad. Can I still buy or build with you?', a: 'Many of our clients are expatriates. You get 3D walkthroughs, drone progress videos and WhatsApp updates, and we coordinate legal and bank-finance paperwork for you.' },
+  { q: 'Do you offer smart-home and solar options?', a: 'Yes. Smart-home, security, solar-ready roofs, energy-efficient design, rainwater harvesting and modern lighting are available on every home we build.' },
+  { q: 'Which areas do you cover for renovation?', a: 'Our maintenance and renovation crews cover Colombo and its suburbs, including Nugegoda, Maharagama, Kottawa, Battaramulla, Rajagiriya and Dehiwala.' },
 ]

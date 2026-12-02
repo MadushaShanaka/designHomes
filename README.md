@@ -1,6 +1,6 @@
 # Design Homes & Constructions: website
 
-Demo of the public website and owner portal for Design Homes & Constructions (Nugegoda).
+Demo of the public website and owner portal for Design Homes & Constructions (Battaramulla).
 
 **Stack:** React + Vite + TypeScript + Tailwind CSS, deployed to GitHub Pages.
 Planned backend: Supabase (database, auth, storage, edge function + Resend for quote emails).
